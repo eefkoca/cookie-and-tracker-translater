@@ -1,33 +1,42 @@
-✔ B01 valid request returns plain-language explanation with anomaly warning (38.736684ms)
-✔ B02 second identical request is served from cache (11.974896ms)
-✔ B03 privacy guard: page URL or unknown fields are rejected (422) (7.638874ms)
-✔ B04 malformed JSON (400), oversize body (413), wrong method (405), unknown route (404) (9.363698ms)
-✔ B05 web-page origins are refused (403); extension origin allowed (10.088094ms)
-✔ B06 rate limit returns 429 after the configured maximum (8.49862ms)
-✔ B07 provider failure falls back to templates (no error shown to user) (3.117746ms)
-✔ B08 LLM provider: request shape, schema check and hallucination filter (mocked HTTP) (0.709887ms)
-✔ B09 validator and cache key are order-independent (0.412624ms)
-✔ U01 hostnameOf extracts lowercase host and rejects garbage (0.873371ms)
-✔ U02 registrableDomain handles generic and Turkish multi-label suffixes (0.239068ms)
-✔ U03 isThirdParty distinguishes first- and third-party requests (0.161474ms)
-✔ U09 no trackers gives 100 / A (3.464965ms)
-✔ U10 worked example from report: analytics + advertising(cookie) on general site (0.376074ms)
-✔ U11 same trackers on a health site trigger contextual anomaly penalty (0.177881ms)
-✔ U12 unknown third parties capped at 10 and score floored at 0 (0.351932ms)
-✔ U13 grade boundaries (0.191438ms)
-✔ U14 score is deterministic (same input, same output) (0.327408ms)
-✔ U15 local site-context classifier (0.24563ms)
-# avg lookup 0.899 µs over 100000 lookups
-✔ U04 dataset loads, every entry has a valid category, no duplicate domains (1.075664ms)
-✔ U05 subdomain suffix matching (0.299388ms)
-✔ U06 most specific rule wins (1.243708ms)
-✔ U07 no false match on look-alike domains (0.18014ms)
-✔ U08 lookup performance: 100k lookups average under 5 microseconds (91.268168ms)
-ℹ tests 24
+✔ B01 valid request returns plain-language explanation with anomaly warning (30.300063ms)
+✔ B02 second identical request is served from cache (12.519617ms)
+✔ B03 privacy guard: page URL or unknown fields are rejected (422) (7.146819ms)
+✔ B04 malformed JSON (400), oversize body (413), wrong method (405), unknown route (404) (9.16869ms)
+✔ B05 web-page origins are refused (403); extension origin allowed (7.432093ms)
+✔ B06 rate limit returns 429 after the configured maximum (8.30161ms)
+✔ B07 provider failure falls back to templates (no error shown to user) (3.646209ms)
+✔ B08 LLM provider: request shape, schema check and hallucination filter (mocked HTTP) (1.161446ms)
+✔ B09 validator and cache key are order-independent (0.481343ms)
+✔ B10 consent gate: without X-PT-Consent the external LLM is never called (11.516839ms)
+✔ B11 Gemini-style replies: ```json fences parsed; 400 on optional params retried without them (0.765856ms)
+✔ B12 validation endpoints: disabled by default (404); when enabled store and export reports (7.485638ms)
+✔ B13 tracker note field: allowed value accepted, anything else rejected (0.185967ms)
+✔ U01 hostnameOf extracts lowercase host and rejects garbage (0.901717ms)
+✔ U02 registrableDomain handles generic and Turkish multi-label suffixes (0.258479ms)
+✔ U03 isThirdParty distinguishes first- and third-party requests (0.15835ms)
+✔ U09 no trackers gives 100 / A (1.261743ms)
+✔ U10 worked example from report: analytics + advertising(cookie) on general site (0.216666ms)
+✔ U11 same trackers on a health site trigger contextual anomaly penalty (0.134339ms)
+✔ U12 unknown third parties capped at 10 and score floored at 0 (0.231441ms)
+✔ U13 grade boundaries (0.133996ms)
+✔ U14 score is deterministic (same input, same output) (0.217111ms)
+✔ U15 local site-context classifier (0.180645ms)
+# avg lookup 0.445 µs over 100000 lookups
+✔ U04 dataset loads, every entry has a valid category, no duplicate domains (0.790647ms)
+✔ U05 subdomain suffix matching (0.18525ms)
+✔ U06 most specific rule wins (0.102592ms)
+✔ U07 no false match on look-alike domains (0.105333ms)
+✔ U08 lookup performance: 100k lookups average under 5 microseconds (45.537278ms)
+✔ U16 Public Suffix List: normal, private, wildcard and exception rules (5.163006ms)
+✔ U17 dataset v2026.12: ≥ 250 unique valid entries, notes only on fingerprinting (1.02948ms)
+✔ U18 payload: site type withheld unless the user opted in; no URL or host fields (1.08843ms)
+✔ U19 fraud-detection fingerprinting is explained as a security measure (0.402554ms)
+✔ U20 Flesch Reading Ease sanity (0.733136ms)
+ℹ tests 33
 ℹ suites 0
-ℹ pass 24
+ℹ pass 33
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 486.135335
+ℹ duration_ms 471.136627

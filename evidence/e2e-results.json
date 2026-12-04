@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-15T12:57:05.762Z",
+  "date": "2026-12-04T15:33:33.160Z",
   "chrome": "153.0.8010.12",
   "node": "v22.23.4",
   "platform": "linux x64",
-  "extensionId": "kcijmjedfecfgngnehgkabmpipjmfglm",
-  "extensionVersion": "0.2.0",
-  "passed": 13,
-  "total": 13,
+  "extensionId": "hhieocnkcjfbhnpnblkcjfdfbgeempjj",
+  "extensionVersion": "0.3.0",
+  "passed": 17,
+  "total": 17,
   "results": [
     {
       "id": "E01",
@@ -73,18 +73,26 @@
       "note": ""
     },
     {
+      "id": "E15",
+      "name": "Consent gate: first \"Translate\" shows the consent dialog; declining keeps everything on the device",
+      "expected": "consent dialog shown; source \"local (no consent)\"; 0 backend explain requests",
+      "actual": "dialog shown; \"Source: local (no consent) · 1 ms\"; backend requests 0",
+      "pass": true,
+      "note": ""
+    },
+    {
       "id": "E09",
       "name": "Plain-language explanation from backend; repeated request served from cache",
       "expected": "first: source=template, not cached; second: cached=true; summary + anomaly warning present",
-      "actual": "first: \"Source: template · 18 ms\"; second: source=template, cached=true, 7 ms; warnings=1",
+      "actual": "first: \"Source: template · 10 ms\"; second: source=template, cached=true, 6 ms; warnings=1",
       "pass": true,
       "note": ""
     },
     {
       "id": "E10",
       "name": "Data minimisation: payload sent to backend contains no URL, page hostname, path or cookie value",
-      "expected": "fields = schemaVersion, siteContext, score, trackers{domain,company,category,setsCookies}, locale; 0 leaks",
-      "actual": "fields = schemaVersion, siteContext, score, trackers, locale; leaks = none",
+      "expected": "fields = schemaVersion, siteContext, score, trackers{domain,company,category,setsCookies}, locale; siteContext \"general\" (site type not shared by default); 0 leaks",
+      "actual": "fields = schemaVersion, siteContext, score, trackers, locale; siteContext \"general\"; leaks = none",
       "pass": true,
       "note": ""
     },
@@ -105,10 +113,34 @@
       "note": ""
     },
     {
+      "id": "E14",
+      "name": "Service worker stopped (CDP ServiceWorker.stopAllWorkers) and restarted: tab report is unchanged",
+      "expected": "identical tracker count, score and request count before/after restart",
+      "actual": "before: 6 trackers, score 0, 9 req; worker restarted (first log line 15:33:25.278 > stop 15:33:23.730); after: 6 trackers, score 0, 9 req",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "E16",
+      "name": "Validation mode (developer option): page report with all third-party hosts reaches the local server; off by default",
+      "expected": "0 reports while off (before: 0); report for news-daily.test with 3 third-party hosts after enabling",
+      "actual": "reports before enabling: 0; after: 1; news-daily hosts: www.google-analytics.com, www.googletagmanager.com, fonts.somecdn.test",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "E17",
+      "name": "Options page: consent can be withdrawn and given again; site-type sharing is off by default",
+      "expected": "consent initially on (given in E09); withdraw -> null; give -> granted v1; shareSiteType false",
+      "actual": "initial true; after withdraw null; after give granted=true v1; shareSiteType false",
+      "pass": true,
+      "note": ""
+    },
+    {
       "id": "E13",
       "name": "Performance: median page-load time on the 8-tracker health fixture, with vs without extension (n = 15 each)",
       "expected": "overhead ≤ 50 ms median",
-      "actual": "with 46.1 ms, without 41.2 ms, overhead 4.9 ms",
+      "actual": "with 62.8 ms, without 44.3 ms, overhead 18.5 ms",
       "pass": true,
       "note": ""
     }
@@ -181,39 +213,39 @@
   },
   "timings": {
     "withExt": [
-      81.40000000002328,
-      51.800000000046566,
-      50.90000000002328,
-      63.20000000006985,
-      43.90000000002328,
-      51.199999999953434,
-      38.40000000002328,
-      42.199999999953434,
-      42,
-      47.300000000046566,
-      42.70000000006985,
-      44.699999999953434,
-      46.09999999997672,
-      39.199999999953434,
-      48.90000000002328
+      78.59999999997672,
+      65.69999999995343,
+      59,
+      56.699999999953434,
+      64,
+      47.09999999997672,
+      50.199999999953434,
+      65.5,
+      59.29999999993015,
+      68,
+      72.29999999993015,
+      62.79999999993015,
+      50.5,
+      60.300000000046566,
+      70.70000000006985
     ],
     "withoutExt": [
-      75.19999999995343,
-      41.40000000002328,
-      46.29999999993015,
-      44.5,
-      34.59999999997672,
-      42.09999999997672,
-      38.60000000009313,
-      55.199999999953434,
-      36.199999999953434,
-      32,
-      35.59999999997672,
-      44.90000000002328,
-      35.300000000046566,
-      39,
-      41.20000000006985
+      79.30000000004657,
+      44.59999999997672,
+      43.699999999953434,
+      39.90000000002328,
+      44.300000000046566,
+      35.70000000006985,
+      41.59999999997672,
+      40.5,
+      61.800000000046566,
+      44.40000000002328,
+      52.199999999953434,
+      49.199999999953434,
+      43.699999999953434,
+      47.40000000002328,
+      40.40000000002328
     ]
   },
-  "backendLog": "[backend] listening on http://127.0.0.1:8787 (provider=template, node v22.23.4)\n[backend] explain ok: 6 trackers, context=health, source=template, 3.188 ms\n"
+  "backendLog": "[backend] listening on http://127.0.0.1:8787 (provider=template, validation=/tmp/pt-e2e-validation.jsonl, node v22.23.4)\n[backend] explain ok: 6 trackers, context=general, source=template, 2.629 ms\n"
 }

@@ -2,7 +2,7 @@
   "source": "template",
   "cached": true,
   "explanation": {
-    "summary": "You are on a health-related website. 6 known trackers from 5 companies (Google, Meta, Criteo, Hotjar, …) received information about your visit. Privacy grade: F (0/100).",
+    "summary": "You are on this website. 6 known trackers from 5 companies (Google, Meta, Criteo, Hotjar, …) received information about your visit. Privacy grade: F (0/100).",
     "items": [
       {
         "domain": "google-analytics.com",
