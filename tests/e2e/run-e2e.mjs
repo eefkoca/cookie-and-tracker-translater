@@ -27,7 +27,8 @@ async function launch(withExtension) {
 }
 
 function startBackend() {
-  const p = spawn(process.execPath, [path.join(ROOT, 'backend/server.js')], { env: { ...process.env, LLM_API_KEY: '' } });
+  const p = spawn(process.execPath, [path.join(ROOT, 'backend/server.js')], { cwd: tmpdir(),
+    env: { ...process.env, LLM_API_KEY: '', VALIDATION: '1', VALIDATION_FILE: path.join(tmpdir(), 'pt-e2e-validation.jsonl') } });
   let out = ''; p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; });
   return { proc: p, output: () => out };
 }
@@ -132,10 +133,27 @@ await health.page.screenshot({ path: path.join(OUT, 'fig-page-health.png') });
     r.score.score === 89 && r2.score.score === 54 && r2.score.grade === 'D');
 }
 
-// ---------- E09-E10: AI explanation via backend, cache, privacy of payload ----------
+// ---------- E15: explicit consent gate — nothing is sent before the user agrees ----------
+const healthBefore = await fetch('http://127.0.0.1:8787/health').then(r => r.json());
 await report(health.tabId);
 await popup.click('#explainBtn');
+await popup.waitForSelector('#consent:not(.hidden)');
+await popup.screenshot({ path: path.join(OUT, 'fig-popup-consent.png'), fullPage: true });
+await popup.click('#consentNo');
 await popup.waitForSelector('#explanation:not(.hidden)');
+const localSrc = await popup.textContent('#explanation .src');
+const healthAfterNo = await fetch('http://127.0.0.1:8787/health').then(r => r.json());
+record('E15', 'Consent gate: first "Translate" shows the consent dialog; declining keeps everything on the device',
+  'consent dialog shown; source "local (no consent)"; 0 backend explain requests',
+  `dialog shown; "${localSrc}"; backend requests ${healthAfterNo.requests - healthBefore.requests}`,
+  /local \(no consent\)/.test(localSrc) && healthAfterNo.requests === healthBefore.requests);
+
+// ---------- E09-E10: AI explanation via backend after consent, cache, privacy of payload ----------
+await report(health.tabId);
+await popup.click('#explainBtn');
+await popup.waitForSelector('#consent:not(.hidden)');
+await popup.click('#consentYes');
+await popup.waitForFunction(() => /template/.test(document.querySelector('#explanation .src')?.textContent || ''));
 const ex1 = await popup.evaluate((id) => chrome.runtime.sendMessage({ type: 'explain', tabId: id }), health.tabId); // 2nd call -> cached
 await sleep(200);
 await popup.screenshot({ path: path.join(OUT, 'fig-popup-explanation.png'), fullPage: true });
@@ -147,8 +165,9 @@ record('E09', 'Plain-language explanation from backend; repeated request served 
   `first: "${firstSrc}"; second: source=${ex1.source}, cached=${ex1.cached}, ${ex1.latencyMs} ms; warnings=${ex1.explanation.warnings.length}`,
   /template/.test(firstSrc) && !/cached/.test(firstSrc) && ex1.cached === true && ex1.explanation.warnings.length >= 1);
 record('E10', 'Data minimisation: payload sent to backend contains no URL, page hostname, path or cookie value',
-  'fields = schemaVersion, siteContext, score, trackers{domain,company,category,setsCookies}, locale; 0 leaks',
-  `fields = ${Object.keys(ex1.payloadSent).join(', ')}; leaks = ${leaks.length ? leaks.join(', ') : 'none'}`, leaks.length === 0);
+  'fields = schemaVersion, siteContext, score, trackers{domain,company,category,setsCookies}, locale; siteContext "general" (site type not shared by default); 0 leaks',
+  `fields = ${Object.keys(ex1.payloadSent).join(', ')}; siteContext "${ex1.payloadSent.siteContext}"; leaks = ${leaks.length ? leaks.join(', ') : 'none'}`,
+  leaks.length === 0 && ex1.payloadSent.siteContext === 'general');
 writeFileSync(path.join(OUT, 'explain-payload-sample.json'), JSON.stringify(ex1.payloadSent, null, 2));
 writeFileSync(path.join(OUT, 'explain-response-sample.json'), JSON.stringify({ source: ex1.source, cached: ex1.cached, explanation: ex1.explanation }, null, 2));
 
@@ -181,6 +200,58 @@ backend = startBackend(); await sleep(400);
     `${adv.length} advertising trackers (${hitsNonAdv} non-ad requests still allowed), blocked ${adv.reduce((a, t) => a + t.blocked, 0)}/${adv.reduce((a, t) => a + t.requests, 0)} requests, ${hitsAfter} reached fixture server; score ${r.unshieldedScore.score} ${r.unshieldedScore.grade} -> ${r.score.score} ${r.score.grade}`,
     adv.every(t => t.blocked >= t.requests) && hitsAfter === 0 && r.score.score === 67);
   await popup.uncheck('input[data-cat="advertising"]'); await sleep(300);
+}
+
+// ---------- E14: service-worker termination does not lose per-tab state ----------
+{
+  const before = await report(health.tabId);
+  const cdp = await ctx.newCDPSession(popup);
+  await cdp.send('ServiceWorker.enable');
+  const stopAt = new Date().toISOString();
+  await cdp.send('ServiceWorker.stopAllWorkers');
+  await sleep(1500);
+  const after = await report(health.tabId);       // message wakes the worker; state comes from storage.session
+  sw = ctx.serviceWorkers().find(w => w.url().endsWith('background.js'));
+  const firstLog = await sw.evaluate(() => globalThis.__ptLogs[0]);   // in-memory buffer: reset only if the worker really restarted
+  const restarted = firstLog.slice(0, 24) > stopAt && /service worker started|loaded/.test(firstLog);
+  const swAlive = restarted ? `restarted (first log line ${firstLog.slice(11, 23)} > stop ${stopAt.slice(11, 23)})` : `NOT restarted (${firstLog.slice(0, 60)})`;
+  const same = restarted && before.trackers.length === after.trackers.length && before.score.score === after.score.score && before.totalRequests === after.totalRequests;
+  record('E14', 'Service worker stopped (CDP ServiceWorker.stopAllWorkers) and restarted: tab report is unchanged',
+    'identical tracker count, score and request count before/after restart',
+    `before: ${before.trackers.length} trackers, score ${before.score.score}, ${before.totalRequests} req; worker ${swAlive}; after: ${after.trackers.length} trackers, score ${after.score.score}, ${after.totalRequests} req`, same);
+}
+
+// ---------- E16: validation mode sends reports only to the local server and only when enabled ----------
+{
+  const exportBefore = await fetch('http://127.0.0.1:8787/api/v1/validation/export').then(r => r.json());
+  await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'updateSettings', patch: { validationMode: true } }));
+  const v = await visit('news-daily.test'); await sleep(3000);
+  const exp = await fetch('http://127.0.0.1:8787/api/v1/validation/export').then(r => r.json());
+  const rep = exp.reports.find(r => r.pageHost === 'news-daily.test');
+  await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'updateSettings', patch: { validationMode: false } }));
+  record('E16', 'Validation mode (developer option): page report with all third-party hosts reaches the local server; off by default',
+    `0 reports while off (before: ${exportBefore.count}); report for news-daily.test with 3 third-party hosts after enabling`,
+    `reports before enabling: ${exportBefore.count}; after: ${exp.count}; news-daily hosts: ${rep ? Object.keys(rep.thirdPartyHosts).join(', ') : 'none'}`,
+    exportBefore.count === 0 && rep && Object.keys(rep.thirdPartyHosts).length === 3);
+  await v.page.close();
+}
+
+// ---------- E17: options page shows the data-sharing table and stores the consent decision ----------
+{
+  const op = await ctx.newPage(); await op.setViewportSize({ width: 820, height: 760 });
+  await op.goto(`chrome-extension://${extId}/options.html`);
+  await op.waitForFunction(() => document.getElementById('consentInfo').textContent.length > 0);
+  const checked = await op.isChecked('#aiConsent');
+  await op.uncheck('#aiConsent'); await sleep(300);
+  const s1 = await op.evaluate(() => chrome.runtime.sendMessage({ type: 'getSettings' }));
+  await op.check('#aiConsent'); await sleep(300);
+  const s2 = await op.evaluate(() => chrome.runtime.sendMessage({ type: 'getSettings' }));
+  await op.screenshot({ path: path.join(OUT, 'fig-options.png'), fullPage: true });
+  record('E17', 'Options page: consent can be withdrawn and given again; site-type sharing is off by default',
+    'consent initially on (given in E09); withdraw -> null; give -> granted v1; shareSiteType false',
+    `initial ${checked}; after withdraw ${JSON.stringify(s1.aiConsent)}; after give granted=${s2.aiConsent?.granted} v${s2.aiConsent?.version}; shareSiteType ${s2.shareSiteType}`,
+    checked && s1.aiConsent === null && s2.aiConsent?.granted && s2.shareSiteType === false);
+  await op.close();
 }
 
 // ---------- E13: page-load overhead with vs without extension ----------

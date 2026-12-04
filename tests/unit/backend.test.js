@@ -4,7 +4,7 @@ import http from 'node:http';
 import { createApp, MAX_BODY_BYTES } from '../../backend/app.js';
 import { validateExplainRequest } from '../../backend/validate.js';
 import { LruCache, cacheKey } from '../../backend/cache.js';
-import { makeLlmProvider } from '../../backend/providers.js';
+import { makeLlmProvider, parseModelJson } from '../../backend/providers.js';
 
 const quiet = { log() {}, warn() {} };
 const good = { schemaVersion: 1, siteContext: 'health', score: { score: 70, grade: 'C' },
@@ -17,7 +17,7 @@ async function withServer(app, fn) {
   try { return await fn(base); } finally { srv.close(); }
 }
 const post = (base, body, headers = {}) => fetch(`${base}/api/v1/explain`, { method: 'POST',
-  headers: { 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+  headers: { 'Content-Type': 'application/json', 'X-PT-Consent': 'v1', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 
 test('B01 valid request returns plain-language explanation with anomaly warning', async () => {
   await withServer(createApp({ logger: quiet }), async (base) => {
@@ -67,7 +67,7 @@ test('B07 provider failure falls back to templates (no error shown to user)', as
   const failing = { name: 'llm:test', explain: async () => { throw new Error('quota exceeded'); } };
   await withServer(createApp({ provider: failing, logger: quiet }), async (base) => {
     const j = await (await post(base, good)).json();
-    assert.equal(j.source, 'template (fallback)'); assert.ok(j.explanation.summary.length > 0);
+    assert.match(j.source, /^template \(fallback: quota exceeded\)$/); assert.ok(j.explanation.summary.length > 0);
   });
 });
 test('B08 LLM provider: request shape, schema check and hallucination filter (mocked HTTP)', async () => {
@@ -81,7 +81,8 @@ test('B08 LLM provider: request shape, schema check and hallucination filter (mo
   assert.equal(captured.url, 'https://llm.example/v1/chat/completions');
   assert.equal(captured.auth, 'Bearer test-key');
   assert.ok(!JSON.stringify(captured.body).includes('http'), 'no URLs in prompt');
-  assert.deepEqual(out.items.map(i => i.domain), ['doubleclick.net']);
+  assert.deepEqual(out.explanation.items.map(i => i.domain), ['doubleclick.net']);
+  assert.equal(out.meta.droppedItems, 1);
 });
 test('B09 validator and cache key are order-independent', () => {
   assert.equal(validateExplainRequest(good).ok, true);
@@ -91,4 +92,50 @@ test('B09 validator and cache key are order-independent', () => {
   let t = 0; const c = new LruCache({ max: 2, ttlMs: 10, now: () => t });
   c.set('a', 1); c.set('b', 2); c.set('c', 3); assert.equal(c.get('a'), undefined); assert.equal(c.get('c'), 3);
   t = 11; assert.equal(c.get('c'), undefined);
+});
+
+test('B10 consent gate: without X-PT-Consent the external LLM is never called', async () => {
+  let called = 0;
+  const llm = { name: 'llm:test', explain: async () => { called++; return { explanation: { summary: 'x', items: [], warnings: [] } }; } };
+  await withServer(createApp({ provider: llm, logger: quiet }), async (base) => {
+    const res = await fetch(`${base}/api/v1/explain`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(good) });
+    const j = await res.json();
+    assert.equal(called, 0); assert.match(j.source, /no consent header/);
+    await post(base, good); assert.equal(called, 1);
+  });
+});
+test('B11 Gemini-style replies: ```json fences parsed; 400 on optional params retried without them', async () => {
+  const bodies = [];
+  const fakeFetch = async (url, init) => {
+    const b = JSON.parse(init.body); bodies.push(b);
+    if (b.response_format || b.reasoning_effort) return { ok: false, status: 400, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ usage: { total_tokens: 321 }, choices: [{ message: { content:
+      'Here you go:\n```json\n{"summary":"s","items":[{"domain":"doubleclick.net","category":"advertising","text":"t"}],"warnings":["w"]}\n```' } }] }) };
+  };
+  const p = makeLlmProvider({ apiKey: 'k', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/', model: 'gemini-x', reasoningEffort: 'low', fetchImpl: fakeFetch });
+  const out = await p.explain(good);
+  assert.equal(bodies.length, 2); assert.ok(bodies[0].response_format && bodies[0].reasoning_effort);
+  assert.ok(!bodies[1].response_format && !bodies[1].reasoning_effort);
+  assert.equal(out.explanation.items.length, 1); assert.equal(out.meta.usage.total_tokens, 321);
+  assert.deepEqual(parseModelJson('{"a":1}'), { a: 1 });
+  assert.throws(() => parseModelJson('no json here'));
+});
+test('B12 validation endpoints: disabled by default (404); when enabled store and export reports', async () => {
+  await withServer(createApp({ logger: quiet }), async (base) => {
+    assert.equal((await fetch(`${base}/api/v1/validation/export`)).status, 404);
+  });
+  await withServer(createApp({ logger: quiet, validation: { file: null } }), async (base) => {
+    const rep = { pageHost: 'www.example.com', startedAt: 1, trackers: [], thirdPartyHosts: { 'cdn.x.net': 2 } };
+    const r1 = await fetch(`${base}/api/v1/validation/report`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, body: JSON.stringify(rep) });
+    assert.equal(r1.status, 403);
+    const r2 = await fetch(`${base}/api/v1/validation/report`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rep) });
+    assert.equal(r2.status, 200);
+    const ex = await (await fetch(`${base}/api/v1/validation/export`)).json();
+    assert.equal(ex.count, 1); assert.equal(ex.reports[0].pageHost, 'www.example.com');
+  });
+});
+test('B13 tracker note field: allowed value accepted, anything else rejected', () => {
+  const withNote = { ...good, trackers: [{ domain: 'forter.com', company: 'Forter', category: 'fingerprinting', note: 'fraud / bot detection' }] };
+  assert.equal(validateExplainRequest(withNote).ok, true);
+  assert.equal(validateExplainRequest({ ...withNote, trackers: [{ ...withNote.trackers[0], note: 'https://site/page' }] }).ok, false);
 });
