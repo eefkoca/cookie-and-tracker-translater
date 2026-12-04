@@ -1,11 +1,14 @@
 {
   "name": "cookie-and-tracker-translator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test "tests/unit/*.test.js"",
+    "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "node tests/e2e/run-e2e.mjs",
-    "backend": "node backend/server.js"
+    "backend": "node backend/server.js",
+    "llm:check": "node scripts/llm-check.mjs",
+    "eval:llm": "node scripts/eval-llm.mjs",
+    "analyze:realworld": "node scripts/analyze-realworld.mjs"
   }
 }
