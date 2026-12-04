@@ -1,0 +1,9 @@
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color:#1b2a3a; max-width:720px; margin:24px auto; padding:0 16px; font-size:14px; }
+h1 { font-size:20px; border-bottom:2px solid #1f6fb2; padding-bottom:8px; }
+h2 { font-size:15px; margin-top:22px; }
+section { border:1px solid #e3e8ee; border-radius:8px; padding:4px 16px 14px; margin-top:12px; }
+table.data { border-collapse:collapse; width:100%; font-size:13px; }
+table.data th { text-align:left; width:34%; background:#f3f7fb; }
+table.data th, table.data td { border:1px solid #e3e8ee; padding:6px 8px; vertical-align:top; }
+.row { display:flex; gap:8px; align-items:flex-start; margin-top:12px; }
+.muted { color:#6b7a89; } .small { font-size:12px; }

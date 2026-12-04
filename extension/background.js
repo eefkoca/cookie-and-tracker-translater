@@ -2,11 +2,12 @@
 // Observes (does not block) network requests with chrome.webRequest, matches request hostnames
 // against the local tracker dataset, records Set-Cookie responses, computes the privacy score,
 // and serves results to the popup. Blocking ("Tracker Shield") is done with declarativeNetRequest.
-import { hostnameOf, registrableDomain, isThirdParty } from './lib/domain.js';
+import { hostnameOf, registrableDomain, isThirdParty, setPublicSuffixRules } from './lib/domain.js';
 import { TrackerDb } from './lib/trackerDb.js';
 import { computeScore, categoryCounts } from './lib/score.js';
 import { classifySite, CONTEXTS } from './lib/context.js';
 import { templateExplain } from './lib/explain.js';
+import { buildExplainPayload } from './lib/payload.js';
 import { CONFIG } from './config.js';
 
 // Ring buffer of recent log lines (also printed to the service-worker console) for diagnostics/E2E evidence.
@@ -17,9 +18,27 @@ const log = (...a) => {
   globalThis.__ptLogs.push(line); if (globalThis.__ptLogs.length > 500) globalThis.__ptLogs.shift();
 };
 let db = null;
-const dbReady = fetch(chrome.runtime.getURL('data/trackers.json'))
-  .then(r => r.json())
-  .then(data => { db = new TrackerDb(data); log(`tracker dataset v${db.version} loaded: ${db.size} domains`); });
+const loadJson = (f) => fetch(chrome.runtime.getURL(f)).then(r => r.json());
+const dbReady = Promise.all([
+  loadJson('data/trackers.json').then(data => { db = new TrackerDb(data); log(`tracker dataset v${db.version} loaded: ${db.size} domains`); }),
+  loadJson('data/psl.json').then(psl => { setPublicSuffixRules(psl.rules); log(`public suffix list ${psl.version} loaded: ${psl.count} rules`); })
+    .catch(e => log(`PSL not loaded (${e.message}) — using fallback suffixes`))
+]);
+
+// ---------- settings (privacy by default: AI off, site type not shared, validation off) ----------
+export const DEFAULT_SETTINGS = { aiConsent: null, shareSiteType: false, validationMode: false };
+export const CONSENT_VERSION = 1;
+async function getSettings() {
+  const s = (await chrome.storage.local.get('settings')).settings || {};
+  return { ...DEFAULT_SETTINGS, ...s };
+}
+async function updateSettings(patch) {
+  const s = { ...(await getSettings()), ...patch };
+  await chrome.storage.local.set({ settings: s });
+  log(`settings updated: ai=${!!s.aiConsent?.granted} shareSiteType=${s.shareSiteType} validation=${s.validationMode}`);
+  return s;
+}
+const hasConsent = (s) => s.aiConsent?.granted === true && s.aiConsent?.version === CONSENT_VERSION;
 
 // ---------- per-tab state (memory + chrome.storage.session so it survives SW restarts) ----------
 const tabs = new Map();
@@ -28,7 +47,7 @@ const key = (tabId) => `tab:${tabId}`;
 function newTabState(pageUrl) {
   const pageHost = hostnameOf(pageUrl);
   return { pageUrl, pageHost, context: classifySite(pageHost), contextSource: 'auto',
-           trackers: {}, unknown: {}, firstPartyRequests: 0, totalRequests: 0, startedAt: Date.now() };
+           trackers: {}, unknown: {}, thirdPartyHosts: {}, firstPartyRequests: 0, totalRequests: 0, startedAt: Date.now() };
 }
 async function getTab(tabId) {
   if (tabs.has(tabId)) return tabs.get(tabId);
@@ -45,6 +64,7 @@ function save(tabId) {
     const s = tabs.get(tabId);
     if (s) chrome.storage.session.set({ [key(tabId)]: s });
     updateBadge(tabId);
+    maybeReportForValidation(tabId);
   }, 250);
 }
 
@@ -69,10 +89,12 @@ async function handleRequest(details) {
   if (!host || !/^https?:/.test(details.url)) return;
   state.totalRequests++;
   if (!isThirdParty(host, state.pageHost)) { state.firstPartyRequests++; save(details.tabId); return; }
+  state.thirdPartyHosts ||= {};
+  state.thirdPartyHosts[host] = (state.thirdPartyHosts[host] || 0) + 1;
   const hit = db.match(host);
   if (hit) {
     const t = state.trackers[hit.domain] ||= { domain: hit.domain, company: hit.company, category: hit.category,
-      hosts: [], requests: 0, setsCookies: false, blocked: 0, types: [] };
+      ...(hit.note ? { note: hit.note } : {}), hosts: [], requests: 0, setsCookies: false, blocked: 0, types: [] };
     t.requests++;
     if (!t.hosts.includes(host)) t.hosts.push(host);
     if (!t.types.includes(details.type)) t.types.push(details.type);
@@ -127,7 +149,8 @@ async function buildReport(tabId) {
     contextLabel: ctx.label, sensitive: ctx.sensitive,
     trackers: all, unknownThirdParties: unknownCount, totalRequests: state.totalRequests,
     firstPartyRequests: state.firstPartyRequests, counts: categoryCounts(all),
-    score, unshieldedScore: unshielded, categories: db.categories, datasetVersion: db.version, shield
+    score, unshieldedScore: unshielded, categories: db.categories, datasetVersion: db.version, shield,
+    aiConsent: hasConsent(await getSettings())
   };
 }
 
@@ -139,39 +162,61 @@ async function updateBadge(tabId) {
   chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE_COLORS[r.score.grade] }).catch(() => {});
 }
 
-// ---------- AI explanation (explicit user action only) ----------
-// Data minimisation: only registrable tracker domains, company, category, cookie flag, site
-// context label and score are sent. The page URL, hostname, path, query string and cookies are NOT sent.
-export function buildExplainPayload(report) {
-  return {
-    schemaVersion: 1,
-    siteContext: report.context,
-    score: { score: report.score.score, grade: report.score.grade },
-    trackers: report.trackers.map(t => ({ domain: t.domain, company: t.company, category: t.category, setsCookies: !!t.setsCookies })),
-    locale: 'en'
-  };
-}
-
+// ---------- AI explanation (explicit user action + recorded consent only) ----------
+// Data minimisation: only registrable tracker domains, company, category, cookie flag and score are sent.
+// The site type (e.g. "health") is sent only if the user enabled "Share site type"; otherwise "general".
+// The page URL, hostname, path, query string and cookie values are NEVER sent.
 async function explain(tabId) {
   const report = await buildReport(tabId);
   if (!report.ok) return report;
-  const payload = buildExplainPayload(report);
+  const settings = await getSettings();
+  const payload = buildExplainPayload(report, settings);
   const started = performance.now();
+  // Local explanation always uses the real site type (it never leaves the device).
+  const localPayload = { ...payload, siteContext: report.context };
+  if (!hasConsent(settings)) {
+    log('explain: no AI consent — local explanation only, nothing sent');
+    return { ok: true, source: 'local (no consent)', cached: false, explanation: templateExplain(localPayload),
+             latencyMs: Math.round(performance.now() - started), payloadSent: null };
+  }
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), CONFIG.backendTimeoutMs);
-    const res = await fetch(CONFIG.backendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), signal: ctrl.signal });
+    const res = await fetch(CONFIG.backendUrl, { method: 'POST', signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', 'X-PT-Consent': `v${CONSENT_VERSION}` }, body: JSON.stringify(payload) });
     clearTimeout(timer);
     if (!res.ok) throw new Error(`backend HTTP ${res.status}`);
     const body = await res.json();
+    // Contextual warnings are computed locally so that they work even when the site type is not shared.
+    const localWarnings = templateExplain(localPayload).warnings;
+    body.explanation.warnings = [...new Set([...(localWarnings || []), ...(body.explanation.warnings || [])])];
     log(`explain: backend responded in ${Math.round(performance.now() - started)} ms (source=${body.source}, cached=${body.cached})`);
     return { ok: true, ...body, latencyMs: Math.round(performance.now() - started), payloadSent: payload };
   } catch (err) {
     log(`explain: backend unavailable (${err.message}) — using offline templates`);
-    return { ok: true, source: 'offline-fallback', cached: false, explanation: templateExplain(payload),
+    return { ok: true, source: 'offline-fallback', cached: false, explanation: templateExplain(localPayload),
              error: err.message, latencyMs: Math.round(performance.now() - started), payloadSent: payload };
   }
+}
+
+// ---------- validation mode (developer option, OFF by default) ----------
+// Sends the tab report to the LOCAL backend (127.0.0.1) so that real-website tests can be evaluated.
+// Never enabled for normal users; the backend accepts these reports only when started with VALIDATION=1.
+const validationTimers = new Map();
+async function maybeReportForValidation(tabId) {
+  const settings = await getSettings();
+  if (!settings.validationMode) return;
+  clearTimeout(validationTimers.get(tabId));
+  validationTimers.set(tabId, setTimeout(async () => {
+    const r = await buildReport(tabId);
+    const state = await getTab(tabId);
+    if (!r.ok || !state) return;
+    const body = { tabId, pageHost: r.pageHost, context: r.context, score: r.score, unshieldedScore: r.unshieldedScore,
+      trackers: r.trackers, unknown: state.unknown, thirdPartyHosts: state.thirdPartyHosts, totalRequests: r.totalRequests,
+      datasetVersion: r.datasetVersion, startedAt: state.startedAt, reportedAt: Date.now() };
+    fetch(CONFIG.validationUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .catch(e => log(`validation report failed: ${e.message}`));
+  }, 2000));
 }
 
 // ---------- Tracker Shield (declarativeNetRequest dynamic rules) ----------
@@ -206,6 +251,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         return buildReport(msg.tabId);
       }
       case 'explain': return explain(msg.tabId);
+      case 'getSettings': return getSettings();
+      case 'setConsent': return updateSettings({ aiConsent: msg.granted ? { granted: true, version: CONSENT_VERSION, at: new Date().toISOString() } : null });
+      case 'updateSettings': {
+        const allowed = {};
+        for (const k of ['shareSiteType', 'validationMode']) if (typeof msg.patch?.[k] === 'boolean') allowed[k] = msg.patch[k];
+        return updateSettings(allowed);
+      }
       case 'setShield': return setShield(msg.category, msg.enabled);
       default: return { ok: false, reason: 'unknown message' };
     }

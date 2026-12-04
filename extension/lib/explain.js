@@ -15,6 +15,7 @@ const CONTEXT_PHRASE = {
   children: 'a website aimed at children or education', shopping: 'a shopping website',
   news: 'a news website', general: 'this website'
 };
+export const FRAUD_NOTE = 'fraud / bot detection';
 const SENSITIVE = new Set(['health', 'finance', 'children']);
 const DATA_SHARING = new Set(['advertising', 'social', 'fingerprinting', 'session_replay']);
 
@@ -22,7 +23,9 @@ export function templateExplain({ siteContext = 'general', trackers = [], score 
   const items = trackers.map(t => ({
     domain: t.domain,
     category: t.category,
-    text: (CATEGORY_TEXT[t.category] || CATEGORY_TEXT.analytics)(t.company || t.domain) +
+    text: (t.note === FRAUD_NOTE
+            ? `${t.company || t.domain} examines technical details of your device to detect fraud or bots. This is a security measure, but it still means your device can be recognised.`
+            : (CATEGORY_TEXT[t.category] || CATEGORY_TEXT.analytics)(t.company || t.domain)) +
           (t.setsCookies ? ' It also stored a cookie in your browser.' : '')
   }));
   const sharing = trackers.filter(t => DATA_SHARING.has(t.category));
@@ -41,7 +44,7 @@ export function templateExplain({ siteContext = 'general', trackers = [], score 
     warnings.push(`Contextual anomaly: this is ${CONTEXT_PHRASE[siteContext]}, yet ${sharing.length} advertising, social, recording or fingerprinting service${sharing.length > 1 ? 's are' : ' is'} present. ` +
       `Information about what you read here may be linked to your advertising profile. This is a serious privacy concern.`);
   }
-  if (trackers.some(t => t.category === 'fingerprinting')) {
+  if (trackers.some(t => t.category === 'fingerprinting' && t.note !== FRAUD_NOTE)) {
     warnings.push('Device fingerprinting detected: you can be recognised even in private browsing or after clearing cookies.');
   }
   return { summary, items, warnings };

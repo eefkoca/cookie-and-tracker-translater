@@ -89,11 +89,18 @@ async function main() {
   let report = await send({ type: 'getReport', tabId });
   render(report);
   $('context').addEventListener('change', async (ev) => { report = await send({ type: 'setContext', tabId, context: ev.target.value }); render(report); });
-  $('explainBtn').addEventListener('click', async () => {
+  async function runExplain() {
     const btn = $('explainBtn'); btn.disabled = true; btn.textContent = 'Translating…';
     try { renderExplanation(await send({ type: 'explain', tabId })); }
     finally { btn.disabled = false; btn.textContent = 'Translate into plain language'; }
+  }
+  $('explainBtn').addEventListener('click', async () => {
+    const settings = await send({ type: 'getSettings' });
+    if (settings.aiConsent?.granted) return runExplain();
+    $('consent').classList.remove('hidden');   // ask first: explicit, informed consent
   });
+  $('consentYes').addEventListener('click', async () => { await send({ type: 'setConsent', granted: true }); $('consent').classList.add('hidden'); runExplain(); });
+  $('consentNo').addEventListener('click', () => { $('consent').classList.add('hidden'); runExplain(); });
   $('shield').addEventListener('change', async (ev) => {
     const cat = ev.target.dataset.cat; if (!cat) return;
     await send({ type: 'setShield', category: cat, enabled: ev.target.checked });

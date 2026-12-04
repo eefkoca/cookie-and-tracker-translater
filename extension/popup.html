@@ -36,7 +36,18 @@
     <ul id="trackers" class="trackers"></ul>
 
     <button id="explainBtn" class="primary">Translate into plain language</button>
-    <p class="small muted">Only tracker names, categories and the site type are sent. The page address is never sent.</p>
+    <div id="consent" class="consent hidden" role="dialog" aria-labelledby="consentTitle">
+      <h3 id="consentTitle">Allow AI explanations?</h3>
+      <p>To write a richer explanation, the extension sends a short summary to your explanation server, which forwards it to an
+         <b>external AI service (Google Gemini)</b>.</p>
+      <p><b>Sent:</b> tracker domains (e.g. doubleclick.net), company names, categories, whether a cookie was set, and the privacy score.<br>
+         <b>Never sent:</b> the address or name of the page you are visiting, what you typed, your cookies or your browsing history.<br>
+         <b>Site type</b> (e.g. "health") is sent only if you turn it on in Settings.</p>
+      <p class="small muted">You can withdraw this permission at any time in Settings. Without permission, explanations are created on your device.</p>
+      <div class="btnRow"><button id="consentYes" class="primary">I agree, use AI</button>
+        <button id="consentNo" class="secondary">Explain on my device only</button></div>
+    </div>
+    <p class="small muted" id="privacyLine">Without your permission nothing leaves your browser. <a href="options.html" target="_blank">Settings</a></p>
     <div id="explanation" class="hidden"></div>
 
     <h2>Tracker Shield</h2>

@@ -27,3 +27,9 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .src { font-size:10px; color:var(--muted); }
 .shield label { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--line); }
 footer { margin-top:10px; border-top:1px solid var(--line); padding-top:6px; }
+
+.consent { margin-top:8px; padding:10px; border:1px solid #c9d6e3; border-radius:6px; background:#fbfdff; }
+.consent h3 { margin:0 0 6px; font-size:13px; } .consent p { margin:4px 0; font-size:12px; }
+.btnRow { display:flex; gap:6px; } .btnRow button { flex:1; margin-top:6px; }
+button.secondary { padding:8px; border:1px solid var(--accent); border-radius:6px; background:#fff; color:var(--accent); font-weight:600; cursor:pointer; }
+a { color: var(--accent); }
