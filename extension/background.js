@@ -78,6 +78,10 @@ async function handleRequest(details) {
   await dbReady;
   if (!/^https?:/.test(details.url)) return; // ignore chrome-extension://, data:, file: etc.
   if (details.type === 'main_frame') {
+    if ((await getSettings()).validationMode && (await getTab(details.tabId))) {
+      clearTimeout(validationTimers.get(details.tabId)); validationTimers.delete(details.tabId);
+      await sendValidationReport(details.tabId, true);   // final state of the page being left
+    }
     tabs.set(details.tabId, newTabState(details.url));
     log(`tab ${details.tabId}: navigation to ${hostnameOf(details.url)} — state reset`);
     save(details.tabId);
@@ -203,20 +207,23 @@ async function explain(tabId) {
 // Sends the tab report to the LOCAL backend (127.0.0.1) so that real-website tests can be evaluated.
 // Never enabled for normal users; the backend accepts these reports only when started with VALIDATION=1.
 const validationTimers = new Map();
+// Throttled (not debounced): busy pages that never go quiet are still reported at least every 3 s,
+// and a final report is sent just before the tab navigates to another page.
+async function sendValidationReport(tabId, final = false) {
+  const r = await buildReport(tabId);
+  const state = await getTab(tabId);
+  if (!r.ok || !state) return;
+  const body = { tabId, pageHost: r.pageHost, context: r.context, score: r.score, unshieldedScore: r.unshieldedScore,
+    trackers: r.trackers, unknown: state.unknown, thirdPartyHosts: state.thirdPartyHosts, totalRequests: r.totalRequests,
+    datasetVersion: r.datasetVersion, startedAt: state.startedAt, reportedAt: Date.now(), final };
+  return fetch(CONFIG.validationUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .catch(e => log(`validation report failed: ${e.message}`));
+}
 async function maybeReportForValidation(tabId) {
+  if (validationTimers.has(tabId)) return;
   const settings = await getSettings();
   if (!settings.validationMode) return;
-  clearTimeout(validationTimers.get(tabId));
-  validationTimers.set(tabId, setTimeout(async () => {
-    const r = await buildReport(tabId);
-    const state = await getTab(tabId);
-    if (!r.ok || !state) return;
-    const body = { tabId, pageHost: r.pageHost, context: r.context, score: r.score, unshieldedScore: r.unshieldedScore,
-      trackers: r.trackers, unknown: state.unknown, thirdPartyHosts: state.thirdPartyHosts, totalRequests: r.totalRequests,
-      datasetVersion: r.datasetVersion, startedAt: state.startedAt, reportedAt: Date.now() };
-    fetch(CONFIG.validationUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .catch(e => log(`validation report failed: ${e.message}`));
-  }, 2000));
+  validationTimers.set(tabId, setTimeout(() => { validationTimers.delete(tabId); sendValidationReport(tabId); }, 3000));
 }
 
 // ---------- Tracker Shield (declarativeNetRequest dynamic rules) ----------

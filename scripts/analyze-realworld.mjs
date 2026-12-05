@@ -32,7 +32,8 @@ const visitsByKey = new Map();
 for (const r of read('reports.jsonl').split('\n').filter(Boolean).map(l => JSON.parse(l))) {
   const k = `${r.pageHost}|${r.startedAt}`;
   const prev = visitsByKey.get(k);
-  if (!prev || r.reportedAt >= prev.reportedAt) visitsByKey.set(k, r);
+  // the final report (sent when the tab left the page) wins; otherwise the latest one
+  if (!prev || (!prev.final && (r.final || r.reportedAt >= prev.reportedAt))) visitsByKey.set(k, r);
 }
 const visits = [...visitsByKey.values()].filter(v => v.totalRequests > 0).sort((a, b) => a.startedAt - b.startedAt);
 
@@ -52,8 +53,8 @@ function evaluateVisit(site, v, gtHosts) {
   const fp = [...predicted.keys()].filter(d => !truth.has(d) && !uncertain.has(d));
   const fn = [...truth].filter(d => !predicted.has(d));
   const catAgree = tp.filter(d => labels.get(d).category === predicted.get(d)).length;
-  // observer completeness: Resource-Timing third-party hosts also seen by the extension
-  const gtSet = new Set(gt), extSet = new Set(extHosts);
+  // observer completeness: Resource-Timing third-party domains also seen by the extension
+  const gtSet = new Set(gt.map(reg)), extSet = new Set(extHosts.map(reg));   // compared at registrable-domain level
   const gtSeen = [...gtSet].filter(h => extSet.has(h)).length;
   // reference score: same formula, but with the manually labelled trackers instead of the detected ones
   const ctx = CONTEXTS[v.context] || CONTEXTS.general;
@@ -116,7 +117,7 @@ const md = [`# Real-website study results (${summary.date.slice(0, 10)})`, '',
   `Sites measured: ${ok.length}/${sites.length}${summary.missing.length ? ` (missing: ${summary.missing.join(', ')})` : ''}`, '',
   `Detection (visit A, registrable-domain level): TP ${TP}, FP ${FP}, FN ${FN} — precision ${pctf(precision)}, recall ${pctf(recall)}, F1 ${pctf(f1)}`,
   `False-positive rate ${pctf(summary.detection.falsePositiveRate)}, false-negative rate ${pctf(summary.detection.falseNegativeRate)}, category agreement ${pctf(summary.detection.categoryAgreement)}`,
-  `Observer completeness: ${gtSeen}/${gtTotal} Resource-Timing third-party hosts also seen by the extension (${pctf(summary.observerCompleteness.ratio)})`,
+  `Observer completeness: ${gtSeen}/${gtTotal} Resource-Timing third-party domains also seen by the extension (${pctf(summary.observerCompleteness.ratio)})`,
   `Site-type classifier: ${summary.context.correct}/${ok.length} correct`,
   `Score reliability (A vs B, n=${pairs.length}): same grade ${pctf(summary.scoreReliability.gradeAgreementAB)}, median |Δ| ${summary.scoreReliability.medianAbsDiffAB}, within 5 points ${pctf(summary.scoreReliability.within5PointsAB)}`,
   `Score vs reference (manual labels): MAE ${summary.scoreReliability.maeVsReference.toFixed(1)}, same grade ${pctf(summary.scoreReliability.gradeAgreementVsReference)}`, '',
