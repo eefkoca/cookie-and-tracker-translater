@@ -1,0 +1,90 @@
+set,site,domain,category,text,verdict,note
+keyword-flagged,www.milliyet.com.tr,youtube.com,social,It connects to video features on the page.,incomplete,true but omits that the embed reports the visit
+keyword-flagged,www.milliyet.com.tr,cloudflare.com,essential,It helps the site load safely and quickly.,correct,consistent with the tracker category
+keyword-flagged,www.milliyet.com.tr,cookielaw.org,essential,It helps the site show cookie choices.,correct,consistent with the tracker category
+keyword-flagged,www.milliyet.com.tr,onetrust.com,essential,It helps the site manage your choices.,correct,consistent with the tracker category
+keyword-flagged,www.haberturk.com,analytics.google.com,analytics,This records your clicks for the site owner.,correct,consistent with the tracker category
+keyword-flagged,www.haberturk.com,google-analytics.com,analytics,This records your clicks for the site owner.,correct,consistent with the tracker category
+keyword-flagged,www.hepsiburada.com,pinimg.com,social,This tracker watches your visits on the site.,correct,consistent with the tracker category
+keyword-flagged,www.hepsiburada.com,google-analytics.com,analytics,This tracker records your clicks for the site owner.,correct,consistent with the tracker category
+keyword-flagged,www.hepsiburada.com,googletagmanager.com,analytics,This tracker records your clicks for the site owner.,imprecise,a tag manager loads other tags; it does not itself record clicks
+keyword-flagged,www.hepsiburada.com,webtrekk.net,analytics,This tracker records your clicks for the site owner.,correct,consistent with the tracker category
+keyword-flagged,www.hepsiburada.com,cloudflare.com,essential,This helps the site load safely for you.,correct,consistent with the tracker category
+keyword-flagged,www.trendyol.com,cookielaw.org,essential,This tracker helps the website remember your cookie choices.,correct,consistent with the tracker category
+keyword-flagged,www.ciceksepeti.com,cookieyes.com,essential,This helps the site work properly.,correct,consistent with the tracker category
+keyword-flagged,www.yemeksepeti.com,analytics.google.com,analytics,This tool records your clicks to see how you use the page.,correct,consistent with the tracker category
+keyword-flagged,www.yemeksepeti.com,googletagmanager.com,analytics,This tool helps the site owner run other tracking tools.,correct,consistent with the tracker category
+keyword-flagged,www.yemeksepeti.com,sentry.io,analytics,This tool records your clicks to find mistakes on the pages.,imprecise,error monitoring; click breadcrumbs are secondary
+keyword-flagged,www.yemeksepeti.com,cloudflare.com,essential,This tool helps load the site safely for your visits.,correct,consistent with the tracker category
+keyword-flagged,www.yemeksepeti.com,usercentrics.eu,essential,This tool remembers your privacy choices when you visit.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,id5-sync.com,advertising,This tool links your visits across the web.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,cxense.com,analytics,This tool records your clicks to help the site.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,optimizely.com,analytics,This tool tests changes on the site.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,permutive.app,analytics,This tool records your clicks for the site.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,speedcurve.com,analytics,This tool checks how fast the site loads.,correct,consistent with the tracker category
+keyword-flagged,www.bbc.com,usercentrics.eu,essential,This tool saves your choices for the site.,correct,consistent with the tracker category
+keyword-flagged,www.ebay.com,facebook.com,social,This tracker watches your visits on the site.,correct,consistent with the tracker category
+keyword-flagged,www.ebay.com,pinimg.com,social,This tracker watches your visits on the site.,correct,consistent with the tracker category
+keyword-flagged,www.ebay.com,reddit.com,social,This tracker watches your visits on the site.,correct,consistent with the tracker category
+keyword-flagged,weather.com,amplitude.com,analytics,This tracker records your clicks for the site owner.,correct,consistent with the tracker category
+keyword-flagged,weather.com,newrelic.com,analytics,This tracker records your clicks for the site owner.,imprecise,"performance monitoring, not preference tracking"
+keyword-flagged,weather.com,nr-data.net,analytics,This tracker records your clicks for the site owner.,imprecise,"performance monitoring, not preference tracking"
+keyword-flagged,stackoverflow.com,3lift.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,adnxs.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,ads.linkedin.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,amazon-adsystem.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,bidr.io,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,casalemedia.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,criteo.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,doubleclick.net,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,id5-sync.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,ipredictive.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,kargo.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,media.net,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,openx.net,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,rlcdn.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,rubiconproject.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,stackoverflow.com,tapad.com,advertising,This tracker records your clicks and sets cookies.,incomplete,true but does not state the advertising purpose (same generic sentence for 16 trackers)
+keyword-flagged,www.webmd.com,trustarc.com,essential,This tool helps the site owner work right.,correct,consistent with the tracker category
+keyword-flagged,www.mayoclinic.org,onetrust.com,essential,It remembers your choices on the page.,correct,consistent with the tracker category
+keyword-flagged,www.medicalnewstoday.com,cookielaw.org,essential,This helps the site work right.,correct,consistent with the tracker category
+keyword-flagged,www.medicalnewstoday.com,onetrust.com,essential,This helps the site work right.,correct,consistent with the tracker category
+keyword-flagged,www.doktortakvimi.com,onetrust.com,essential,This remembers your privacy choices.,correct,consistent with the tracker category
+keyword-flagged,www.akbank.com,adjust.com,analytics,This helper shows the site owner how you use the app.,correct,consistent with the tracker category
+keyword-flagged,www.akbank.com,googletagmanager.com,analytics,This tool helps load other helpers on the page.,correct,consistent with the tracker category
+keyword-flagged,www.isbank.com.tr,googletagmanager.com,analytics,This tracker records your clicks to help the site owner.,imprecise,a tag manager loads other tags; it does not itself record clicks
+keyword-flagged,www.investing.com,cloudflareinsights.com,analytics,Cloudflare checks how well the site works.,correct,consistent with the tracker category
+keyword-flagged,www.investing.com,onetrust.com,essential,OneTrust remembers your privacy choices.,correct,consistent with the tracker category
+keyword-flagged,www.nerdwallet.com,googletagmanager.com,analytics,This helps the site owner see your clicks.,imprecise,a tag manager loads other tags; it does not itself record clicks
+keyword-flagged,www.nerdwallet.com,cookielaw.org,essential,This remembers your privacy choices.,correct,consistent with the tracker category
+keyword-flagged,www.nerdwallet.com,onetrust.com,essential,This remembers your privacy choices.,correct,consistent with the tracker category
+random-sample,www.hurriyet.com.tr,amazon-adsystem.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.ebay.com,sc-static.net,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.doktortakvimi.com,sentry.io,analytics,This watches for errors during your visits.,correct,consistent with the tracker category
+random-sample,www.hurriyet.com.tr,criteo.net,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.hurriyet.com.tr,connatix.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.garantibbva.com.tr,agkn.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.nytimes.com,googletagmanager.com,analytics,This tracker records your visits to see what you like.,imprecise,a tag manager loads other tags; it does not itself record clicks
+random-sample,stackoverflow.com,googlesyndication.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.medicalnewstoday.com,2mdn.net,advertising,This shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.hepsiburada.com,adform.net,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.sozcu.com.tr,id5-sync.com,advertising,This shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.healthline.com,bidr.io,advertising,This shows you ads that follow you around.,correct,consistent with the tracker category
+random-sample,www.healthline.com,inmobi.com,advertising,This shows you ads that follow you around.,correct,consistent with the tracker category
+random-sample,www.garantibbva.com.tr,undertone.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.investing.com,rlcdn.com,advertising,LiveRamp connects your visits to show ads.,correct,consistent with the tracker category
+random-sample,www.sozcu.com.tr,adnxs.com,advertising,This shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.garantibbva.com.tr,3lift.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.investing.com,facebook.com,social,Meta connects your visits to your social profile.,correct,consistent with the tracker category
+random-sample,www.bbc.com,chartbeat.com,analytics,This tool helps the site owner count visitors.,correct,consistent with the tracker category
+random-sample,www.ntv.com.tr,criteo.com,advertising,This helps show you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.healthline.com,indexww.com,advertising,This shows you ads that follow you around.,correct,consistent with the tracker category
+random-sample,www.hurriyet.com.tr,doubleclick.net,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.ebay.com,ct.pinterest.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,stackoverflow.com,connatix.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.nytimes.com,datadoghq-browser-agent.com,analytics,This tracker records your visits to see what you like.,imprecise,"performance monitoring, not preference tracking"
+random-sample,www.imdb.com,amazon-adsystem.com,advertising,This tracker shows you ads that follow you around the web.,correct,consistent with the tracker category
+random-sample,www.theguardian.com,cxense.com,analytics,The site owner sees your visits with this.,correct,consistent with the tracker category
+random-sample,www.ciceksepeti.com,analytics.google.com,analytics,The site owner uses this to study your visits.,correct,consistent with the tracker category
+random-sample,www.nytimes.com,ads.linkedin.com,advertising,This tracker shows you ads that follow you.,correct,consistent with the tracker category
+random-sample,www.sozcu.com.tr,crwdcntrl.net,advertising,This shows you ads that follow you.,correct,consistent with the tracker category
