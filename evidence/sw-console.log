@@ -1,221 +1,221 @@
-2026-12-04T15:33:25.278Z [PT] service worker started
-2026-12-04T15:33:25.290Z [PT] tracker dataset v2026.12.1 loaded: 306 domains
-2026-12-04T15:33:25.313Z [PT] public suffix list 2026-12-04 loaded: 10545 rules
-2026-12-04T15:33:25.395Z [PT] settings updated: ai=true shareSiteType=false validation=true
-2026-12-04T15:33:25.443Z [PT] tab 613439148: navigation to news-daily.test — state reset
-2026-12-04T15:33:25.466Z [PT] tab 613439148: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:25.472Z [PT] tab 613439148: tracker www.googletagmanager.com -> Google [analytics] (script)
-2026-12-04T15:33:29.709Z [PT] settings updated: ai=true shareSiteType=false validation=false
-2026-12-04T15:33:29.915Z [PT] settings updated: ai=false shareSiteType=false validation=false
-2026-12-04T15:33:29.920Z [PT] settings updated: ai=false shareSiteType=false validation=false
-2026-12-04T15:33:30.248Z [PT] settings updated: ai=true shareSiteType=false validation=false
-2026-12-04T15:33:30.640Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:30.665Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:30.678Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:30.687Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:30.699Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.699Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.699Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.700Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.731Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:30.758Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:30.759Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:30.760Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:30.760Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:30.760Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:30.760Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:30.761Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:30.761Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:30.769Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:30.773Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.773Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.773Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.780Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.809Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:30.837Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:30.838Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:30.839Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:30.839Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:30.839Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:30.842Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:30.843Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:30.843Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:30.849Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:30.849Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.853Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.853Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.854Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.874Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:30.897Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:30.898Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:30.898Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:30.900Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:30.901Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:30.901Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:30.901Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:30.901Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:30.910Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:30.912Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.915Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.915Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.915Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.939Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:30.965Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:30.967Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:30.968Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:30.968Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:30.968Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:30.968Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:30.971Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:30.971Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:30.983Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:30.984Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.986Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:30.986Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:30.986Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.011Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.030Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.034Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.036Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.044Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.047Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.047Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.048Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.048Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.064Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.090Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.091Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.093Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.093Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.096Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.099Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.099Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.099Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.101Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.103Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.103Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.103Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.103Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.123Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.149Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.153Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.153Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.154Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.157Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.157Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.158Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.158Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.163Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.165Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.170Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.170Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.177Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.199Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.221Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.222Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.225Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.225Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.225Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.226Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.226Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.228Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.236Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.239Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.239Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.240Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.242Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.266Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.288Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.292Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.302Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.303Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.304Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.304Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.305Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.306Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.313Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.315Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.315Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.317Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.326Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.341Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.374Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.376Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.376Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.376Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.376Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.376Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.377Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.377Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.385Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.386Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.395Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.396Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.402Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.421Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.442Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.449Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.449Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.449Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.450Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.450Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.450Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.455Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.456Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.459Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.461Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.463Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.465Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.490Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.515Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.523Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.529Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.530Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.531Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.532Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.553Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.571Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.573Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.580Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.581Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.583Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.584Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.585Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.586Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.586Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.592Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.592Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.601Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.603Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.620Z [PT] tab 613439152: navigation to saglik-forum.test — state reset
-2026-12-04T15:33:31.647Z [PT] tab 613439152: tracker www.google-analytics.com -> Google [analytics] (script)
-2026-12-04T15:33:31.650Z [PT] tab 613439152: tracker stats.g.doubleclick.net -> Google [advertising] (image)
-2026-12-04T15:33:31.652Z [PT] tab 613439152: tracker connect.facebook.net -> Meta [advertising] (script)
-2026-12-04T15:33:31.653Z [PT] tab 613439152: tracker static.criteo.com -> Criteo [advertising] (script)
-2026-12-04T15:33:31.655Z [PT] tab 613439152: tracker dis.criteo.com -> Criteo [advertising] (image)
-2026-12-04T15:33:31.655Z [PT] tab 613439152: tracker static.hotjar.com -> Hotjar [session_replay] (script)
-2026-12-04T15:33:31.655Z [PT] tab 613439152: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
-2026-12-04T15:33:31.655Z [PT] tab 613439152: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
-2026-12-04T15:33:31.665Z [PT] tab 613439152: doubleclick.net set a third-party cookie
-2026-12-04T15:33:31.669Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.669Z [PT] tab 613439152: criteo.com set a third-party cookie
-2026-12-04T15:33:31.669Z [PT] tab 613439152: hotjar.com set a third-party cookie
-2026-12-04T15:33:31.677Z [PT] tab 613439152: hotjar.com set a third-party cookie
+2026-12-05T13:04:27.809Z [PT] service worker started
+2026-12-05T13:04:27.810Z [PT] tracker dataset v2026.12.1 loaded: 306 domains
+2026-12-05T13:04:27.822Z [PT] public suffix list 2026-12-04 loaded: 10545 rules
+2026-12-05T13:04:27.892Z [PT] settings updated: ai=true shareSiteType=false validation=true
+2026-12-05T13:04:27.931Z [PT] tab 1769314460: navigation to news-daily.test — state reset
+2026-12-05T13:04:27.954Z [PT] tab 1769314460: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:27.956Z [PT] tab 1769314460: tracker www.googletagmanager.com -> Google [analytics] (script)
+2026-12-05T13:04:32.180Z [PT] settings updated: ai=true shareSiteType=false validation=false
+2026-12-05T13:04:32.328Z [PT] settings updated: ai=false shareSiteType=false validation=false
+2026-12-05T13:04:32.329Z [PT] settings updated: ai=false shareSiteType=false validation=false
+2026-12-05T13:04:32.643Z [PT] settings updated: ai=true shareSiteType=false validation=false
+2026-12-05T13:04:33.019Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.045Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.048Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.049Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.049Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.051Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.051Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.052Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.052Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.070Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.085Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.085Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.094Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.095Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.116Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.136Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.137Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.137Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.138Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.139Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.139Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.140Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.140Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.147Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.147Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.148Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.148Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.158Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.166Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.191Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.192Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.193Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.198Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.199Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.202Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.203Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.211Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.230Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.242Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.242Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.247Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.247Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.247Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.248Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.249Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.249Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.259Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.260Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.261Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.261Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.262Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.284Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.304Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.309Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.310Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.312Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.312Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.312Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.312Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.313Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.317Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.320Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.321Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.321Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.321Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.339Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.361Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.363Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.363Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.364Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.365Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.365Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.365Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.368Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.373Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.374Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.375Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.375Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.375Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.386Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.400Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.402Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.403Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.403Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.403Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.404Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.404Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.404Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.409Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.409Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.413Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.413Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.419Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.433Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.442Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.451Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.452Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.452Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.452Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.452Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.453Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.454Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.458Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.459Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.465Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.467Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.467Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.485Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.501Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.502Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.503Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.504Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.505Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.506Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.507Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.507Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.512Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.513Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.513Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.513Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.514Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.535Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.548Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.551Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.551Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.552Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.552Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.552Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.557Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.557Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.559Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.561Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.561Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.563Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.564Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.580Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.596Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.596Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.597Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.605Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.606Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.606Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.608Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.610Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.627Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.644Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.644Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.644Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.645Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.645Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.645Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.646Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.647Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.653Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.657Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.661Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.662Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.663Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.678Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.697Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.698Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.699Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.700Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.701Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.701Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.702Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.702Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.709Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.709Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.710Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.711Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.713Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.731Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.750Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.758Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.758Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.758Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.759Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.759Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.759Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.759Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.763Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.766Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.770Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.772Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.774Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.792Z [PT] tab 1769314464: navigation to saglik-forum.test — state reset
+2026-12-05T13:04:33.807Z [PT] tab 1769314464: tracker www.google-analytics.com -> Google [analytics] (script)
+2026-12-05T13:04:33.811Z [PT] tab 1769314464: tracker stats.g.doubleclick.net -> Google [advertising] (image)
+2026-12-05T13:04:33.812Z [PT] tab 1769314464: tracker connect.facebook.net -> Meta [advertising] (script)
+2026-12-05T13:04:33.814Z [PT] tab 1769314464: tracker static.criteo.com -> Criteo [advertising] (script)
+2026-12-05T13:04:33.814Z [PT] tab 1769314464: tracker dis.criteo.com -> Criteo [advertising] (image)
+2026-12-05T13:04:33.814Z [PT] tab 1769314464: tracker static.hotjar.com -> Hotjar [session_replay] (script)
+2026-12-05T13:04:33.815Z [PT] tab 1769314464: tracker ib.adnxs.com -> Xandr (Microsoft) [advertising] (image)
+2026-12-05T13:04:33.815Z [PT] tab 1769314464: tracker a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com -> Hotjar [session_replay] (image)
+2026-12-05T13:04:33.820Z [PT] tab 1769314464: doubleclick.net set a third-party cookie
+2026-12-05T13:04:33.821Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.826Z [PT] tab 1769314464: criteo.com set a third-party cookie
+2026-12-05T13:04:33.826Z [PT] tab 1769314464: hotjar.com set a third-party cookie
+2026-12-05T13:04:33.829Z [PT] tab 1769314464: hotjar.com set a third-party cookie
