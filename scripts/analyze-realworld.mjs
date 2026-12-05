@@ -35,10 +35,16 @@ for (const r of read('reports.jsonl').split('\n').filter(Boolean).map(l => JSON.
   // the final report (sent when the tab left the page) wins; otherwise the latest one
   if (!prev || (!prev.final && (r.final || r.reportedAt >= prev.reportedAt))) visitsByKey.set(k, r);
 }
-const visits = [...visitsByKey.values()].filter(v => v.totalRequests > 0).sort((a, b) => a.startedAt - b.startedAt);
+const META = groundtruth._meta || {};
+const visits = [...visitsByKey.values()].filter(v => v.totalRequests > 0 && v.startedAt >= (META.studyStart || 0)).sort((a, b) => a.startedAt - b.startedAt);
 
 // ---------- per visit evaluation ----------
-const reg = (h) => registrableDomain(h);
+// Evaluation unit: organisation-level domain. Both the extension's hosts and the page's Resource-Timing hosts are
+// reduced with the SAME rule (eTLD+1 using ICANN-style second-level suffixes such as com.tr / co.uk), so that hosting
+// platforms listed in the private PSL section (e.g. *.cloudfront.net, *.s3.amazonaws.com) are compared consistently.
+const SLD = new Set(['com','gov','org','net','edu','co','gen','bel','k12','ac','biz','info','web','av','tv','dr','tel','name']);
+const reg = (h) => { const p = String(h).toLowerCase().split('.'); if (/^\d+$/.test(p[p.length - 1])) return h;
+  return (p.length > 2 && p[p.length - 1].length === 2 && SLD.has(p[p.length - 2])) ? p.slice(-3).join('.') : p.slice(-2).join('.'); };
 function evaluateVisit(site, v, gtHosts) {
   const first = reg(new URL(site.url).hostname);
   const extHosts = Object.keys(v.thirdPartyHosts || {});
@@ -48,7 +54,8 @@ function evaluateVisit(site, v, gtHosts) {
   const uncertain = new Set([...observed].filter(d => labels.get(d)?.label === 'uncertain'));
   const unlabeled = [...observed].filter(d => !labels.has(d));
   const predicted = new Map();   // registrable domain -> extension category
-  for (const t of v.trackers) for (const h of t.hosts) predicted.set(reg(h), t.category);
+  // "essential" entries (consent managers, payment, security challenges) are shown to the user but are not counted as trackers
+  for (const t of v.trackers) if (t.category !== 'essential') for (const h of t.hosts) predicted.set(reg(h), t.category);
   const tp = [...predicted.keys()].filter(d => truth.has(d));
   const fp = [...predicted.keys()].filter(d => !truth.has(d) && !uncertain.has(d));
   const fn = [...truth].filter(d => !predicted.has(d));
@@ -73,7 +80,12 @@ for (const site of sites) {
   const host = reg(new URL(site.url).hostname);
   const vs = visits.filter(v => reg(v.pageHost) === host);
   if (!vs.length) { rows.push({ id: site.id, url: site.url, group: site.group, missing: true }); continue; }
-  const [A, B] = [vs[0], vs.find(v => v.startedAt > vs[0].startedAt + 60000)];
+  // round A = before META.roundBStart, round B = after; within a round the visit with most requests is the real page
+  // (a redirect such as / -> /europe creates a short first visit that is discarded)
+  const best = (arr) => arr.length ? arr.reduce((a, b) => (b.totalRequests > a.totalRequests ? b : a)) : null;
+  const split = META.roundBStart || Infinity;
+  const A = best(vs.filter(v => v.startedAt < split)), B = best(vs.filter(v => v.startedAt >= split));
+  if (!A) { rows.push({ id: site.id, url: site.url, group: site.group, missing: true }); continue; }
   const eA = evaluateVisit(site, A, groundtruth[site.id]?.A);
   const eB = B ? evaluateVisit(site, B, groundtruth[site.id]?.B) : null;
   rows.push({ id: site.id, url: site.url, group: site.group, A: eA, B: eB });
