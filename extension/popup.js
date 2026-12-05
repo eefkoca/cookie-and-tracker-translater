@@ -37,6 +37,7 @@ function drawPie(canvas, counts, categories) {
 }
 
 function render(r) {
+  if (r?.ok) companyOf = Object.fromEntries(r.trackers.map(t => [t.domain, t.company]));
   if (!r?.ok) { $('empty').classList.remove('hidden'); $('main').classList.add('hidden'); return; }
   $('empty').classList.add('hidden'); $('main').classList.remove('hidden');
   $('site').textContent = r.pageHost;
@@ -74,12 +75,15 @@ function render(r) {
   $('footer').textContent = `Dataset v${r.datasetVersion} · Score formula v${r.score.version} · ${r.totalRequests} requests observed`;
 }
 
+let companyOf = {};
 function renderExplanation(res) {
   const box = $('explanation');
   const e = res.explanation;
   box.innerHTML = `<p>${esc(e.summary)}</p>` +
     (e.warnings?.length ? `<p><b>⚠ ${e.warnings.map(esc).join('</b></p><p><b>⚠ ')}</b></p>` : '') +
-    `<ul>${e.items.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>` +
+    `<ul>${e.items.map(i => { const co = companyOf[i.domain];
+      const label = co && !i.text.toLowerCase().startsWith(co.toLowerCase()) ? `<b>${esc(co)}:</b> ` : '';
+      return `<li>${label}${esc(i.text)}</li>`; }).join('')}</ul>` +
     `<div class="src">Source: ${esc(res.source)}${res.cached ? ' (cached)' : ''} · ${res.latencyMs} ms</div>`;
   box.classList.remove('hidden');
 }
