@@ -79,7 +79,7 @@ for (const [i, r] of reports.entries()) {
     latencyMs, providerMs: body.meta?.providerMs ?? null, cacheHit: cached.cached === true, cacheMs, tokens: body.meta?.usage?.total_tokens ?? null,
     droppedHallucinated: body.meta?.droppedItems ?? 0, retries: body.meta?.retries ?? 0, templateFilled: body.meta?.templateFilled ?? 0, sentToModel: body.meta?.sentToModel ?? null, coverage: payload.trackers.length ? covered.size / payload.trackers.length : 1,
     categoryConsistency: e.items.length ? consistent / e.items.length : null, needsWarning, hasWarning: (e.warnings || []).length > 0,
-    flesch: fleschReadingEase(text), wordsPerItem: e.items.length ? text.split(/\s+/).length / (e.items.length + 1) : null,
+    flesch: fleschReadingEase(text), distinctSentenceRatio: e.items.length ? new Set(e.items.map(x => x.text.trim().toLowerCase())).size / e.items.length : null, wordsPerItem: e.items.length ? text.split(/\s+/).length / (e.items.length + 1) : null,
     summary: e.summary, warnings: e.warnings, items: e.items };
   results.push(row);
   console.log(`${String(i + 1).padStart(2)} ${r.pageHost.padEnd(28)} ${row.live ? 'LLM ' : 'FALLBACK'} ${latencyMs} ms  coverage ${(row.coverage * 100).toFixed(0)}%  consistency ${row.categoryConsistency === null ? '-' : (row.categoryConsistency * 100).toFixed(0) + '%'}  FRE ${row.flesch?.toFixed(0)}`);
@@ -98,6 +98,7 @@ const summary = {
   meanCategoryConsistency: live.reduce((a, r) => a + (r.categoryConsistency ?? 0), 0) / (live.length || 1),
   warningRecall: (() => { const n = live.filter(r => r.needsWarning); return n.length ? n.filter(r => r.hasWarning).length / n.length : null; })(),
   meanFlesch: live.reduce((a, r) => a + (r.flesch ?? 0), 0) / (live.length || 1),
+  meanDistinctSentenceRatio: live.reduce((a, r) => a + (r.distinctSentenceRatio ?? 0), 0) / (live.length || 1),
   totalTokens: live.reduce((a, r) => a + (r.tokens || 0), 0),
   errors: results.filter(r => !r.live).reduce((a, r) => { const k = (r.source.match(/fallback: (.*)\)$/) || [, r.source])[1]; a[k] = (a[k] || 0) + 1; return a; }, {}),
   retries: results.reduce((a, r) => a + (r.retries || 0), 0),
