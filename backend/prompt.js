@@ -6,5 +6,7 @@ trackers are present, add a clear warning. (4) Answer ONLY with JSON:
 {"summary": string, "items": [{"domain": string, "category": string, "text": string}], "warnings": [string]}`;
 
 export function buildUserPrompt(req) {
-  return JSON.stringify({ siteContext: req.siteContext, score: req.score, trackers: req.trackers });
+  const payload = { siteContext: req.siteContext, score: req.score, trackers: req.trackers };
+  if (req.totalTrackers && req.totalTrackers > req.trackers.length) payload.totalTrackersOnPage = req.totalTrackers; // only the most significant are listed
+  return JSON.stringify(payload);
 }

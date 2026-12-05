@@ -81,8 +81,8 @@ test('B08 LLM provider: request shape, schema check and hallucination filter (mo
   assert.equal(captured.url, 'https://llm.example/v1/chat/completions');
   assert.equal(captured.auth, 'Bearer test-key');
   assert.ok(!JSON.stringify(captured.body).includes('http'), 'no URLs in prompt');
-  assert.deepEqual(out.explanation.items.map(i => i.domain), ['doubleclick.net']);
-  assert.equal(out.meta.droppedItems, 1);
+  assert.deepEqual(out.explanation.items.map(i => i.domain), ['doubleclick.net', 'google-analytics.com']); // hallucinated item dropped, skipped tracker filled from template
+  assert.equal(out.meta.droppedItems, 1); assert.equal(out.meta.templateFilled, 1);
 });
 test('B09 validator and cache key are order-independent', () => {
   assert.equal(validateExplainRequest(good).ok, true);
@@ -116,7 +116,7 @@ test('B11 Gemini-style replies: ```json fences parsed; 400 on optional params re
   const out = await p.explain(good);
   assert.equal(bodies.length, 2); assert.ok(bodies[0].response_format && bodies[0].reasoning_effort);
   assert.ok(!bodies[1].response_format && !bodies[1].reasoning_effort);
-  assert.equal(out.explanation.items.length, 1); assert.equal(out.meta.usage.total_tokens, 321);
+  assert.equal(out.explanation.items.length, 2); assert.equal(out.meta.usage.total_tokens, 321);
   assert.deepEqual(parseModelJson('{"a":1}'), { a: 1 });
   assert.throws(() => parseModelJson('no json here'));
 });
@@ -138,4 +138,24 @@ test('B13 tracker note field: allowed value accepted, anything else rejected', (
   const withNote = { ...good, trackers: [{ domain: 'forter.com', company: 'Forter', category: 'fingerprinting', note: 'fraud / bot detection' }] };
   assert.equal(validateExplainRequest(withNote).ok, true);
   assert.equal(validateExplainRequest({ ...withNote, trackers: [{ ...withNote.trackers[0], note: 'https://site/page' }] }).ok, false);
+});
+
+test('B14 large pages: only the 30 most significant trackers go to the model; 503 is retried once within the time budget', async () => {
+  const many = Array.from({ length: 40 }, (_, i) => ({ domain: `t${i}.example`, company: 'X', category: i < 5 ? 'fingerprinting' : 'analytics', setsCookies: false }));
+  const req = { ...good, trackers: many };
+  const calls = []; let n = 0;
+  const fakeFetch = async (url, init) => {
+    const b = JSON.parse(init.body); calls.push(b); n++;
+    if (n === 1) return { ok: false, status: 503, headers: { get: () => '1' }, json: async () => ({}) };
+    const sent = JSON.parse(b.messages[1].content);
+    return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ summary: 's',
+      items: sent.trackers.map(t => ({ domain: t.domain, category: t.category, text: 'x' })), warnings: [] }) } }] }) };
+  };
+  const p = makeLlmProvider({ apiKey: 'k', model: 'm', fetchImpl: fakeFetch, sleep: async () => {}, maxTrackers: 30 });
+  const out = await p.explain(req);
+  const sent = JSON.parse(calls[1].messages[1].content);
+  assert.equal(calls.length, 2); assert.equal(out.meta.retries, 1);
+  assert.equal(sent.trackers.length, 30); assert.equal(sent.totalTrackersOnPage, 40);
+  assert.ok(sent.trackers.slice(0, 5).every(t => t.category === 'fingerprinting'));   // most significant first
+  assert.equal(out.explanation.items.length, 40); assert.equal(out.meta.templateFilled, 10);
 });

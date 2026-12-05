@@ -1,8 +1,8 @@
 // Checks the LLM configuration in .env: lists available models and makes one test call.
 // Usage: npm run llm:check
-import { loadEnv } from '../backend/env.js';
+import { loadAllEnv } from '../backend/env.js';
 import { makeLlmProvider } from '../backend/providers.js';
-loadEnv();
+loadAllEnv();
 const { LLM_API_KEY: key, LLM_BASE_URL: base = 'https://api.openai.com/v1', LLM_MODEL: model } = process.env;
 if (!key || key.startsWith('paste')) { console.error('LLM_API_KEY is missing. Copy .env.example to .env and paste your key.'); process.exit(1); }
 console.log(`Endpoint: ${base}\nModel:    ${model}`);
