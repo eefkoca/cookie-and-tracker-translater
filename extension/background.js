@@ -258,6 +258,12 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         return buildReport(msg.tabId);
       }
       case 'explain': return explain(msg.tabId);
+      case 'explainLocal': {   // instant on-device explanation, shown while the AI answer is on its way
+        const r = await buildReport(msg.tabId);
+        if (!r.ok) return r;
+        return { ok: true, source: 'on-device (instant)', cached: false, latencyMs: 0,
+          explanation: templateExplain({ ...buildExplainPayload(r, { shareSiteType: true }), siteContext: r.context }) };
+      }
       case 'getSettings': return getSettings();
       case 'setConsent': return updateSettings({ aiConsent: msg.granted ? { granted: true, version: CONSENT_VERSION, at: new Date().toISOString() } : null });
       case 'updateSettings': {

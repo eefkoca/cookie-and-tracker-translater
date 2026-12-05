@@ -90,9 +90,16 @@ async function main() {
   render(report);
   $('context').addEventListener('change', async (ev) => { report = await send({ type: 'setContext', tabId, context: ev.target.value }); render(report); });
   async function runExplain() {
-    const btn = $('explainBtn'); btn.disabled = true; btn.textContent = 'Translating…';
-    try { renderExplanation(await send({ type: 'explain', tabId })); }
-    finally { btn.disabled = false; btn.textContent = 'Translate into plain language'; }
+    const btn = $('explainBtn'); btn.disabled = true;
+    const settings = await send({ type: 'getSettings' });
+    try {
+      if (settings.aiConsent?.granted) {
+        // show the on-device explanation immediately, then replace it with the AI answer when it arrives
+        renderExplanation(await send({ type: 'explainLocal', tabId }));
+        btn.textContent = 'Asking the AI for a richer explanation…';
+      } else btn.textContent = 'Translating…';
+      renderExplanation(await send({ type: 'explain', tabId }));
+    } finally { btn.disabled = false; btn.textContent = 'Translate into plain language'; }
   }
   $('explainBtn').addEventListener('click', async () => {
     const settings = await send({ type: 'getSettings' });
