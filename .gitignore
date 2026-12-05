@@ -3,3 +3,7 @@ node_modules/
 evidence/tmp/
 .env
 tests/e2e/fixtures/*.pem
+
+# Chrome "Pack extension" output: private signing key and package (never commit)
+*.pem
+*.crx
