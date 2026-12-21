@@ -1,0 +1,3323 @@
+{
+  "summary": {
+    "date": "2026-12-21T11:28:32.550Z",
+    "provider": "llm:gemini-3.5-flash-lite",
+    "promptVersion": 4,
+    "maxTrackers": 20,
+    "mode": "cold (all caches bypassed)",
+    "sites": 28,
+    "liveResponses": 27,
+    "fallbacks": 1,
+    "latencyMs": {
+      "p50": 6188,
+      "p95": 10660,
+      "max": 15793,
+      "mean": 5842
+    },
+    "cacheHitRate": 1,
+    "cacheMsMedian": 5,
+    "hallucinatedItemsDropped": 0,
+    "meanCoverage": 1,
+    "meanCategoryConsistency": 0.8133875086913855,
+    "warningRecall": 1,
+    "meanFlesch": 74.86037084556463,
+    "meanDistinctSentenceRatio": 0.9749875747908455,
+    "totalTokens": 35565,
+    "errors": {
+      "LLM HTTP 503": 1
+    },
+    "retries": 6,
+    "templateFilledItems": 114,
+    "rememberedItems": 0,
+    "modelCalls": 27
+  },
+  "results": [
+    {
+      "site": "www.hurriyet.com.tr",
+      "context": "general",
+      "trackers": 36,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6350,
+      "providerMs": 6341,
+      "cacheHit": true,
+      "cacheMs": 7,
+      "tokens": 1850,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 16,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 69.19400000000002,
+      "distinctSentenceRatio": 0.9166666666666666,
+      "wordsPerItem": 15.27027027027027,
+      "summary": "This page includes 36 trackers, mostly for advertising. It also uses session replay and analytics.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling and typing on this page."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows ads based on what you like."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you everywhere."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads that follow you on the web."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows ads that match your interests."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo builds an interest profile to show you ads."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "cloudflare.com",
+          "category": "essential",
+          "text": "Cloudflare provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google shows video ads that follow you."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon builds an interest profile to show you ads."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you across different websites."
+        },
+        {
+          "domain": "lijit.com",
+          "category": "advertising",
+          "text": "Sovrn shows ads that follow you online."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr builds an interest profile to show you ads."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform builds an interest profile to show you targeted ads."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "onetag-sys.com",
+          "category": "advertising",
+          "text": "OneTag builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adsafeprotected.com",
+          "category": "advertising",
+          "text": "Integral Ad Science checks that ads are seen by real people and appear in safe places."
+        },
+        {
+          "domain": "smaato.net",
+          "category": "advertising",
+          "text": "Smaato builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds shows ads that follow you around."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon shows ads tailored to your profile."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "everesttech.net",
+          "category": "advertising",
+          "text": "Adobe builds an interest profile for ads."
+        },
+        {
+          "domain": "bidswitch.net",
+          "category": "advertising",
+          "text": "IPONWEB shows ads that follow you online."
+        },
+        {
+          "domain": "ipredictive.com",
+          "category": "advertising",
+          "text": "Adelphic builds an interest profile to show ads."
+        },
+        {
+          "domain": "krxd.net",
+          "category": "advertising",
+          "text": "Salesforce shows ads tailored to your browsing."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix shows video ads based on your visits."
+        },
+        {
+          "domain": "seedtag.com",
+          "category": "advertising",
+          "text": "Seedtag builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        }
+      ]
+    },
+    {
+      "site": "www.sozcu.com.tr",
+      "context": "general",
+      "trackers": 47,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 9913,
+      "providerMs": 9904,
+      "cacheHit": true,
+      "cacheMs": 12,
+      "tokens": 1836,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 27,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 73.23086908881203,
+      "distinctSentenceRatio": 0.9361702127659575,
+      "wordsPerItem": 18.083333333333332,
+      "summary": "This page has 47 trackers across different categories. Many tools are watching your activity.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling and typing on the page."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads that match your shopping tastes."
+        },
+        {
+          "domain": "taboola.com",
+          "category": "advertising",
+          "text": "Taboola builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "admatic.com.tr",
+          "category": "advertising",
+          "text": "Admatic shows ads matched to your profile."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform shows ads based on what you like."
+        },
+        {
+          "domain": "crwdcntrl.net",
+          "category": "advertising",
+          "text": "Lotame shows ads tailored to your personal profile."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo shows ads built from your online steps."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads for things you look at."
+        },
+        {
+          "domain": "gemius.pl",
+          "category": "analytics",
+          "text": "Gemius counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "mc.yandex.ru",
+          "category": "session_replay",
+          "text": "Yandex records your clicks, scrolling and typing on the page."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "cloudflare.com",
+          "category": "essential",
+          "text": "Cloudflare provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        },
+        {
+          "domain": "youtube.com",
+          "category": "social",
+          "text": "Google tells its social network that you visited this page, even if you never click a share or like button. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "yandex.ru",
+          "category": "analytics",
+          "text": "Yandex counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidswitch.net",
+          "category": "advertising",
+          "text": "IPONWEB shows ads that follow your journey."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr shows ads that learn your habits."
+        },
+        {
+          "domain": "teads.tv",
+          "category": "advertising",
+          "text": "Teads builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift shows ads that follow you everywhere."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange shows ads that track your likes."
+        },
+        {
+          "domain": "yieldlab.net",
+          "category": "advertising",
+          "text": "Yieldlab builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "360yield.com",
+          "category": "advertising",
+          "text": "Improve Digital shows ads built from your interests."
+        },
+        {
+          "domain": "bing.com",
+          "category": "advertising",
+          "text": "Microsoft shows ads based on your search interests."
+        },
+        {
+          "domain": "outbrain.com",
+          "category": "advertising",
+          "text": "Outbrain builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "demdex.net",
+          "category": "advertising",
+          "text": "Adobe builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "agkn.com",
+          "category": "advertising",
+          "text": "Neustar shows ads based on your web history."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows ads that follow you."
+        },
+        {
+          "domain": "bidr.io",
+          "category": "advertising",
+          "text": "Beeswax shows ads tailored to your profile."
+        },
+        {
+          "domain": "ads.linkedin.com",
+          "category": "advertising",
+          "text": "Microsoft shows ads built from your visits."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "lijit.com",
+          "category": "advertising",
+          "text": "Sovrn builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds shows ads that follow your path."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "onetag-sys.com",
+          "category": "advertising",
+          "text": "OneTag builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        }
+      ]
+    },
+    {
+      "site": "www.milliyet.com.tr",
+      "context": "general",
+      "trackers": 14,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 5384,
+      "providerMs": 5371,
+      "cacheHit": true,
+      "cacheMs": 13,
+      "tokens": 1455,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 14,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.7142857142857143,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 79.86349471830988,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.6,
+      "summary": "This page has 14 trackers across 5 different categories. These tools watch what you do online.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows you ads that follow your web journey."
+        },
+        {
+          "domain": "youtube.com",
+          "category": "social",
+          "text": "Google tells the social network that you visited this page."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows you targeted ads on the screen."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling and typing on the page."
+        },
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust helps make sure the site works right."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and shows which pages you read."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and checks which pages you read."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust keeps the site running for your visit."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows you ads based on your interests."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows you ads that follow you around."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo shows you ads built from your browsing habits."
+        },
+        {
+          "domain": "cloudflare.com",
+          "category": "essential",
+          "text": "Cloudflare keeps the website working properly for you."
+        }
+      ]
+    },
+    {
+      "site": "www.ntv.com.tr",
+      "context": "general",
+      "trackers": 16,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 2093,
+      "providerMs": 2088,
+      "cacheHit": true,
+      "cacheMs": 6,
+      "tokens": 1550,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 16,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9375,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 72.28416666666669,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 8.352941176470589,
+      "summary": "This page has 16 trackers across advertising and analytics categories. They follow your visits and count the pages you read.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows targeted ads on the page."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts site visits and read pages."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds a profile for target ads."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "gemius.pl",
+          "category": "analytics",
+          "text": "Gemius counts visits and tracks your reading."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads that follow you everywhere."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo builds an interest profile for ads."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ shows ads built for your profile."
+        },
+        {
+          "domain": "richaudience.com",
+          "category": "advertising",
+          "text": "Rich Audience shows ads that follow you."
+        },
+        {
+          "domain": "googleadservices.com",
+          "category": "advertising",
+          "text": "Google shows ads based on your likes."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite shows ads that follow your path."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds shows ads that build an interest profile."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon shows ads matching your interests."
+        }
+      ]
+    },
+    {
+      "site": "www.haberturk.com",
+      "context": "news",
+      "trackers": 10,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 4489,
+      "providerMs": 4483,
+      "cacheHit": true,
+      "cacheMs": 2,
+      "tokens": 1159,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 0,
+      "sentToModel": 10,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 76.22894607843139,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 7.909090909090909,
+      "summary": "This news page has 10 trackers across 2 categories. These helpers count visits and show ads.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow you."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an interest profile for ads."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an interest profile for ads."
+        },
+        {
+          "domain": "teads.tv",
+          "category": "advertising",
+          "text": "Teads shows ads that follow you."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google shows ads based on your habits."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an interest profile for ads."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and pages you read."
+        }
+      ]
+    },
+    {
+      "site": "www.hepsiburada.com",
+      "context": "general",
+      "trackers": 10,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 7774,
+      "providerMs": 7769,
+      "cacheHit": true,
+      "cacheMs": 7,
+      "tokens": 1165,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 10,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.8,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 78.2598484848485,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 8.181818181818182,
+      "summary": "This page has 10 total trackers across 3 categories. It uses many tools to watch and follow you.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an interest profile for ads."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow your path."
+        },
+        {
+          "domain": "cloudflare.com",
+          "category": "essential",
+          "text": "Cloudflare helps the site to work."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "pinimg.com",
+          "category": "social",
+          "text": "Pinterest tells a social network you visited."
+        },
+        {
+          "domain": "ct.pinterest.com",
+          "category": "advertising",
+          "text": "Pinterest builds an interest profile for ads."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform shows ads that follow you around."
+        },
+        {
+          "domain": "webtrekk.net",
+          "category": "analytics",
+          "text": "Mapp counts visits and which pages you read."
+        },
+        {
+          "domain": "googletagservices.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow your steps."
+        }
+      ]
+    },
+    {
+      "site": "www.trendyol.com",
+      "context": "general",
+      "trackers": 7,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 9195,
+      "providerMs": 9186,
+      "cacheHit": true,
+      "cacheMs": 10,
+      "tokens": 994,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 0,
+      "sentToModel": 7,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.7142857142857143,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 75.49877283105025,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.25,
+      "summary": "This page has 7 total trackers across advertising, analytics, essential, and social categories. These tools watch what you do online.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "ads-twitter.com",
+          "category": "advertising",
+          "text": "X Corp. shows ads that follow you."
+        },
+        {
+          "domain": "cloudflareinsights.com",
+          "category": "analytics",
+          "text": "Cloudflare counts visits and which pages you read."
+        },
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust is needed for the site to work."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an interest profile for ads."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "t.co",
+          "category": "social",
+          "text": "X Corp. tells a social network you visited."
+        },
+        {
+          "domain": "twitter.com",
+          "category": "social",
+          "text": "X Corp. connects you to a social network."
+        }
+      ]
+    },
+    {
+      "site": "www.n11.com",
+      "context": "general",
+      "trackers": 7,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 9724,
+      "providerMs": 9718,
+      "cacheHit": true,
+      "cacheMs": 7,
+      "tokens": 986,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 0,
+      "sentToModel": 7,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.7142857142857143,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 80.1280872011252,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 10,
+      "summary": "This page has 7 trackers across analytics and advertising categories. They help run the site and track your visit.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "adjust.com",
+          "category": "analytics",
+          "text": "Adjust counts visits and which pages you read."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and shows which pages people read."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an interest profile to show you ads."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "googletagservices.com",
+          "category": "advertising",
+          "text": "Google puts ads on the page based on your likes."
+        },
+        {
+          "domain": "sentry.io",
+          "category": "analytics",
+          "text": "Sentry checks the site for errors and speed."
+        }
+      ]
+    },
+    {
+      "site": "www.ciceksepeti.com",
+      "context": "shopping",
+      "trackers": 11,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 4839,
+      "providerMs": 4834,
+      "cacheHit": true,
+      "cacheMs": 9,
+      "tokens": 1216,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 11,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.8181818181818182,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 81.86238036303634,
+      "distinctSentenceRatio": 0.8181818181818182,
+      "wordsPerItem": 8.583333333333334,
+      "summary": "This shopping page has 11 total trackers on it across 4 different categories.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "segment.com",
+          "category": "analytics",
+          "text": "Twilio Segment counts visits and which pages you read."
+        },
+        {
+          "domain": "amplitude.com",
+          "category": "analytics",
+          "text": "Amplitude counts visits and which pages you read."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that match what you like."
+        },
+        {
+          "domain": "segment.io",
+          "category": "analytics",
+          "text": "Twilio Segment counts visits and which pages you read."
+        },
+        {
+          "domain": "braze.com",
+          "category": "advertising",
+          "text": "Braze shows ads that follow you around the internet."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "cookieyes.com",
+          "category": "essential",
+          "text": "CookieYes helps the site work for you."
+        },
+        {
+          "domain": "facebook.net",
+          "category": "advertising",
+          "text": "Meta shows ads based on your habits."
+        },
+        {
+          "domain": "facebook.com",
+          "category": "social",
+          "text": "Meta tells a social network you visited this page."
+        }
+      ]
+    },
+    {
+      "site": "www.yemeksepeti.com",
+      "context": "shopping",
+      "trackers": 8,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 4988,
+      "providerMs": 4981,
+      "cacheHit": true,
+      "cacheMs": 4,
+      "tokens": 1068,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 8,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.5,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 76.4447142857143,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.444444444444445,
+      "summary": "This shopping page has 8 trackers, including analytics and advertising tools. These tools help run the site and learn about visitors.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "cloudflare.com",
+          "category": "essential",
+          "text": "Cloudflare helps make the site work properly."
+        },
+        {
+          "domain": "cloudflareinsights.com",
+          "category": "analytics",
+          "text": "Cloudflare counts visits and which pages you read."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the internet."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "px-cloud.net",
+          "category": "fingerprinting",
+          "text": "HUMAN checks your device to stop fraud or bots."
+        },
+        {
+          "domain": "sentry.io",
+          "category": "analytics",
+          "text": "Sentry checks the site for errors and speed."
+        },
+        {
+          "domain": "usercentrics.eu",
+          "category": "essential",
+          "text": "Usercentrics helps make the site work properly."
+        }
+      ]
+    },
+    {
+      "site": "www.bbc.com",
+      "context": "general",
+      "trackers": 19,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6561,
+      "providerMs": 6552,
+      "cacheHit": true,
+      "cacheMs": 7,
+      "tokens": 1798,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 19,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9473684210526315,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 72.11278886010366,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.7,
+      "summary": "This page has 19 trackers, split across fingerprinting, essential, analytics, and advertising categories.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "px-cloud.net",
+          "category": "fingerprinting",
+          "text": "HUMAN checks your device to stop fraud or bots."
+        },
+        {
+          "domain": "usercentrics.eu",
+          "category": "essential",
+          "text": "Usercentrics helps save your cookie choices so the site works."
+        },
+        {
+          "domain": "tinypass.com",
+          "category": "analytics",
+          "text": "Piano counts visits to help manage reader access."
+        },
+        {
+          "domain": "cxense.com",
+          "category": "analytics",
+          "text": "Piano counts visits to see what stories you like."
+        },
+        {
+          "domain": "optimizely.com",
+          "category": "analytics",
+          "text": "Optimizely counts visits to test new page designs."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows ads that match your online habits."
+        },
+        {
+          "domain": "piano.io",
+          "category": "analytics",
+          "text": "Piano counts visits and tracks your reading choices."
+        },
+        {
+          "domain": "chartbeat.com",
+          "category": "analytics",
+          "text": "Chartbeat counts visits and checks which pages you read."
+        },
+        {
+          "domain": "chartbeat.net",
+          "category": "analytics",
+          "text": "Chartbeat counts how many people read each page."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads based on what you look at."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you on many pages."
+        },
+        {
+          "domain": "permutive.app",
+          "category": "analytics",
+          "text": "Permutive counts your visits to help the site know its readers."
+        },
+        {
+          "domain": "doubleverify.com",
+          "category": "advertising",
+          "text": "DoubleVerify checks that ads are seen by real people and appear in safe places."
+        },
+        {
+          "domain": "speedcurve.com",
+          "category": "analytics",
+          "text": "SpeedCurve counts visits to test page loading speed."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits to see how many people read the site."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr shows ads that follow you around the internet."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "flashtalking.com",
+          "category": "advertising",
+          "text": "Flashtalking builds an interest profile to show you products."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk builds an interest profile with your visits."
+        }
+      ]
+    },
+    {
+      "site": "edition.cnn.com",
+      "context": "general",
+      "trackers": 55,
+      "status": 200,
+      "source": "template (fallback: LLM HTTP 503)",
+      "live": false,
+      "latencyMs": 8260,
+      "providerMs": null,
+      "cacheHit": true,
+      "cacheMs": 5,
+      "tokens": null,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": null,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 71.22639917976761,
+      "distinctSentenceRatio": 0.9272727272727272,
+      "wordsPerItem": 26.196428571428573,
+      "summary": "You are on this website. 55 known trackers from 46 companies (Google, Piano, Optimizely, Chartbeat, …) received information about your visit. Privacy grade: F (0/100).",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "cxense.com",
+          "category": "analytics",
+          "text": "Piano counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "optimizely.com",
+          "category": "analytics",
+          "text": "Optimizely counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "chartbeat.com",
+          "category": "analytics",
+          "text": "Chartbeat counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "imrworldwide.com",
+          "category": "analytics",
+          "text": "Nielsen counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "quantserve.com",
+          "category": "advertising",
+          "text": "Quantcast builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "piano.io",
+          "category": "analytics",
+          "text": "Piano counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "stripe.com",
+          "category": "essential",
+          "text": "Stripe provides a function the site needs (cookie banner, security check, payment). It is generally low risk. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "permutive.app",
+          "category": "analytics",
+          "text": "Permutive counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adsafeprotected.com",
+          "category": "advertising",
+          "text": "Integral Ad Science builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "chartbeat.net",
+          "category": "analytics",
+          "text": "Chartbeat counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "quantcount.com",
+          "category": "analytics",
+          "text": "Quantcast counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "tinypass.com",
+          "category": "analytics",
+          "text": "Piano counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidswitch.net",
+          "category": "advertising",
+          "text": "IPONWEB builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "openx.net",
+          "category": "advertising",
+          "text": "OpenX builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "gumgum.com",
+          "category": "advertising",
+          "text": "GumGum builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "teads.tv",
+          "category": "advertising",
+          "text": "Teads builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr (Microsoft) builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "kargo.com",
+          "category": "advertising",
+          "text": "Kargo builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "indexww.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "liadm.com",
+          "category": "advertising",
+          "text": "LiveIntent builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "crwdcntrl.net",
+          "category": "advertising",
+          "text": "Lotame builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidr.io",
+          "category": "advertising",
+          "text": "Beeswax builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "ipredictive.com",
+          "category": "advertising",
+          "text": "Adelphic (Viant) builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "ads.linkedin.com",
+          "category": "advertising",
+          "text": "Microsoft builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "lijit.com",
+          "category": "advertising",
+          "text": "Sovrn builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "cloudflareinsights.com",
+          "category": "analytics",
+          "text": "Cloudflare counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "stripe.network",
+          "category": "essential",
+          "text": "Stripe provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "outbrain.com",
+          "category": "advertising",
+          "text": "Outbrain builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "taboola.com",
+          "category": "advertising",
+          "text": "Taboola builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "contextweb.com",
+          "category": "advertising",
+          "text": "PulsePoint builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "360yield.com",
+          "category": "advertising",
+          "text": "Improve Digital builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "agkn.com",
+          "category": "advertising",
+          "text": "Neustar builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        }
+      ]
+    },
+    {
+      "site": "www.theguardian.com",
+      "context": "general",
+      "trackers": 4,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 986,
+      "providerMs": 975,
+      "cacheHit": true,
+      "cacheMs": 11,
+      "tokens": 792,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 4,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 66.40066666666667,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 10.4,
+      "summary": "This general page has 4 trackers across 2 categories. These tools help the site owner understand visitors and show ads.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "optimizely.com",
+          "category": "analytics",
+          "text": "Optimizely counts which pages you read."
+        },
+        {
+          "domain": "quantserve.com",
+          "category": "advertising",
+          "text": "Quantcast builds a profile of your interests for ads."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        },
+        {
+          "domain": "cxense.com",
+          "category": "analytics",
+          "text": "Piano counts how many people visit the site."
+        }
+      ]
+    },
+    {
+      "site": "www.nytimes.com",
+      "context": "news",
+      "trackers": 31,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 2561,
+      "providerMs": 2553,
+      "cacheHit": true,
+      "cacheMs": 4,
+      "tokens": 1857,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 11,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 74.25571026817855,
+      "distinctSentenceRatio": 0.9354838709677419,
+      "wordsPerItem": 14.5,
+      "summary": "This news page uses 31 trackers to follow you. Most of them show you targeted ads.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "datadoghq-browser-agent.com",
+          "category": "analytics",
+          "text": "Datadog counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows you web ads that follow you everywhere."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net shows you ads based on your page reading."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows you ads matching your shopping habits."
+        },
+        {
+          "domain": "browser-intake-datadoghq.com",
+          "category": "analytics",
+          "text": "Datadog counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows you ads for things you recently viewed."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange shows you ads built from your profile."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift shows you ads that follow you around the web."
+        },
+        {
+          "domain": "openx.net",
+          "category": "advertising",
+          "text": "OpenX shows you ads matching your online profile."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows you targeted ads across different pages."
+        },
+        {
+          "domain": "doubleverify.com",
+          "category": "advertising",
+          "text": "DoubleVerify checks that ads are seen by real people and appear in safe places."
+        },
+        {
+          "domain": "indexww.com",
+          "category": "advertising",
+          "text": "Index Exchange shows you ads using your internet history."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows you ads that follow your path."
+        },
+        {
+          "domain": "liadm.com",
+          "category": "advertising",
+          "text": "LiveIntent gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidr.io",
+          "category": "advertising",
+          "text": "Beeswax shows you ads using your browsing profile."
+        },
+        {
+          "domain": "ipredictive.com",
+          "category": "advertising",
+          "text": "Adelphic (Viant) shows you ads built on your habits."
+        },
+        {
+          "domain": "ads.linkedin.com",
+          "category": "advertising",
+          "text": "Microsoft builds an interest profile to show you ads."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidswitch.net",
+          "category": "advertising",
+          "text": "IPONWEB shows you ads tailored to your past visits."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr (Microsoft) shows you ads based on your interests."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix shows you video ads based on your interests."
+        },
+        {
+          "domain": "primis.tech",
+          "category": "advertising",
+          "text": "Primis shows you video ads built for your interests."
+        },
+        {
+          "domain": "chartbeat.com",
+          "category": "analytics",
+          "text": "Chartbeat counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "chartbeat.net",
+          "category": "analytics",
+          "text": "Chartbeat counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "adservice.google.com",
+          "category": "advertising",
+          "text": "Google shows you ads based on what you like."
+        }
+      ]
+    },
+    {
+      "site": "www.ebay.com",
+      "context": "general",
+      "trackers": 14,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6188,
+      "providerMs": 6180,
+      "cacheHit": true,
+      "cacheMs": 2,
+      "tokens": 1405,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 14,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.8571428571428571,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 68.90589617486339,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 8.2,
+      "summary": "This page has 14 trackers across advertising, social, and analytics categories.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads based on things you like."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and sees which pages you read."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "pinimg.com",
+          "category": "social",
+          "text": "Pinterest tells the social network you are here."
+        },
+        {
+          "domain": "facebook.net",
+          "category": "advertising",
+          "text": "Meta shows ads that match your interests."
+        },
+        {
+          "domain": "sc-static.net",
+          "category": "advertising",
+          "text": "Snap builds an interest profile for future ads."
+        },
+        {
+          "domain": "tiqcdn.com",
+          "category": "analytics",
+          "text": "Tealium loads other tracking tools on this page."
+        },
+        {
+          "domain": "snapchat.com",
+          "category": "advertising",
+          "text": "Snap shows ads tailored to your profile."
+        },
+        {
+          "domain": "ct.pinterest.com",
+          "category": "advertising",
+          "text": "Pinterest builds an interest profile for ads."
+        },
+        {
+          "domain": "reddit.com",
+          "category": "social",
+          "text": "Reddit tells the social network about your visit."
+        },
+        {
+          "domain": "alb.reddit.com",
+          "category": "advertising",
+          "text": "Reddit builds an interest profile to show you targeted ads."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you everywhere."
+        },
+        {
+          "domain": "facebook.com",
+          "category": "social",
+          "text": "Meta tells the social network that you visited."
+        },
+        {
+          "domain": "adservice.google.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        }
+      ]
+    },
+    {
+      "site": "www.imdb.com",
+      "context": "general",
+      "trackers": 2,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 4181,
+      "providerMs": 4174,
+      "cacheHit": true,
+      "cacheMs": 4,
+      "tokens": 651,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 2,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 59.745000000000005,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 6.666666666666667,
+      "summary": "This general page has 2 trackers across 2 categories.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads that follow you."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits and pages."
+        }
+      ]
+    },
+    {
+      "site": "weather.com",
+      "context": "general",
+      "trackers": 7,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6074,
+      "providerMs": 6063,
+      "cacheHit": true,
+      "cacheMs": 2,
+      "tokens": 984,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 7,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.7142857142857143,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 82.84161815068494,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.375,
+      "summary": "This page has 7 trackers and belongs to 2 groups like ads and counting visits.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads that follow you around the web."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an interest profile based on your visits."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite shows ads that match what you like."
+        },
+        {
+          "domain": "newrelic.com",
+          "category": "analytics",
+          "text": "New Relic checks the site for errors and speed."
+        },
+        {
+          "domain": "amplitude.com",
+          "category": "analytics",
+          "text": "Amplitude counts visits and sees which pages you read."
+        },
+        {
+          "domain": "taboola.com",
+          "category": "advertising",
+          "text": "Taboola builds a profile of your web habits."
+        },
+        {
+          "domain": "nr-data.net",
+          "category": "analytics",
+          "text": "New Relic checks how fast the site loads."
+        }
+      ]
+    },
+    {
+      "site": "stackoverflow.com",
+      "context": "general",
+      "trackers": 35,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 15793,
+      "providerMs": 15791,
+      "cacheHit": true,
+      "cacheMs": 2,
+      "tokens": 1840,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 15,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9714285714285714,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 71.16785994003548,
+      "distinctSentenceRatio": 0.9428571428571428,
+      "wordsPerItem": 15.416666666666666,
+      "summary": "This page has 35 trackers, mostly used for advertising. They help companies learn what you like.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google tracks your browsing to show relevant ads."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "33across.com",
+          "category": "advertising",
+          "text": "33Across builds an interest profile based on your visits."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads for items you viewed before."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "criteo.net",
+          "category": "advertising",
+          "text": "Criteo tracks your shopping habits to pick ads."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk helps companies send you targeted ads."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon sends you ads matching your interests."
+        },
+        {
+          "domain": "gumgum.com",
+          "category": "advertising",
+          "text": "GumGum picks ads by reading the page text."
+        },
+        {
+          "domain": "kargo.com",
+          "category": "advertising",
+          "text": "Kargo builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr builds lists of what you want to buy."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift shows ads matching things you look at."
+        },
+        {
+          "domain": "openx.net",
+          "category": "advertising",
+          "text": "OpenX builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange creates ad profiles from your visits."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google displays ads tailored to your profile."
+        },
+        {
+          "domain": "liadm.com",
+          "category": "advertising",
+          "text": "LiveIntent builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you across the internet."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads about products you might like."
+        },
+        {
+          "domain": "indexww.com",
+          "category": "advertising",
+          "text": "Index Exchange picks ads suited to your tastes."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds places ads tailored to your past choices."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bidr.io",
+          "category": "advertising",
+          "text": "Beeswax buys ad space to show you specific offers."
+        },
+        {
+          "domain": "ipredictive.com",
+          "category": "advertising",
+          "text": "Adelphic targets ads using your browsing history."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "ads.linkedin.com",
+          "category": "advertising",
+          "text": "Microsoft serves ads based on your web habits."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix delivers video ads based on your likes."
+        }
+      ]
+    },
+    {
+      "site": "www.webmd.com",
+      "context": "general",
+      "trackers": 23,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6488,
+      "providerMs": 6481,
+      "cacheHit": true,
+      "cacheMs": 2,
+      "tokens": 1874,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 3,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9565217391304348,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 72.36730258560449,
+      "distinctSentenceRatio": 0.9565217391304348,
+      "wordsPerItem": 11.166666666666666,
+      "summary": "This page has 23 trackers, including 17 advertising and 5 analytics tools.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows you ads that follow you everywhere."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows you ads across different websites you visit."
+        },
+        {
+          "domain": "adobedtm.com",
+          "category": "analytics",
+          "text": "Adobe loads other tracking tools on this page."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "agkn.com",
+          "category": "advertising",
+          "text": "Neustar builds a profile of your interests for ads."
+        },
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net shows you ads matched to your reading habits."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows you ads based on your shopping habits."
+        },
+        {
+          "domain": "googleadservices.com",
+          "category": "advertising",
+          "text": "Google shows you ads based on your recent searches."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "liadm.com",
+          "category": "advertising",
+          "text": "LiveIntent gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "trustarc.com",
+          "category": "essential",
+          "text": "TrustArc provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "crwdcntrl.net",
+          "category": "advertising",
+          "text": "Lotame builds a profile of your web habits for ads."
+        },
+        {
+          "domain": "contextweb.com",
+          "category": "advertising",
+          "text": "PulsePoint shows you ads that match your web visits."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon shows you ads tailored to your past visits."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows you ads that follow you online."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange shows you ads built on your interests."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr (Microsoft) shows you ads based on what you like."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic shows you ads based on your web browsing."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and which pages you read."
+        }
+      ]
+    },
+    {
+      "site": "www.healthline.com",
+      "context": "health",
+      "trackers": 54,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 10660,
+      "providerMs": 10650,
+      "cacheHit": true,
+      "cacheMs": 9,
+      "tokens": 1866,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 34,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": true,
+      "hasWarning": true,
+      "flesch": 71.13774169139468,
+      "distinctSentenceRatio": 0.9259259259259259,
+      "wordsPerItem": 18.418181818181818,
+      "summary": "This health page has 54 trackers, including 41 advertising tools. They watch what you do online.",
+      "warnings": [
+        "This health site contains advertising and session recording trackers that may share your private medical interests."
+      ],
+      "items": [
+        {
+          "domain": "media.net",
+          "category": "advertising",
+          "text": "Media.net builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon builds an interest profile to show ads."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "analytics.google.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleverify.com",
+          "category": "advertising",
+          "text": "DoubleVerify builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "youtube.com",
+          "category": "social",
+          "text": "Google tells its social network that you visited this page, even if you never click a share or like button. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk builds an interest profile for ads."
+        },
+        {
+          "domain": "indexww.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "33across.com",
+          "category": "advertising",
+          "text": "33Across builds an interest profile to show you ads."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix shows you video ads that follow you."
+        },
+        {
+          "domain": "qualtrics.com",
+          "category": "analytics",
+          "text": "Qualtrics counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows you ads that follow you around."
+        },
+        {
+          "domain": "crwdcntrl.net",
+          "category": "advertising",
+          "text": "Lotame builds an interest profile for online ads."
+        },
+        {
+          "domain": "rubiconproject.com",
+          "category": "advertising",
+          "text": "Magnite builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "gumgum.com",
+          "category": "advertising",
+          "text": "GumGum builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "ipredictive.com",
+          "category": "advertising",
+          "text": "Adelphic (Viant) builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "contextweb.com",
+          "category": "advertising",
+          "text": "PulsePoint builds an interest profile to target ads."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform builds an interest profile to show you ads."
+        },
+        {
+          "domain": "adscale.de",
+          "category": "advertising",
+          "text": "Ströer shows you ads based on your browsing."
+        },
+        {
+          "domain": "casalemedia.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an interest profile for ads."
+        },
+        {
+          "domain": "inmobi.com",
+          "category": "advertising",
+          "text": "InMobi builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "smaato.net",
+          "category": "advertising",
+          "text": "Smaato builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows you ads based on your visits."
+        },
+        {
+          "domain": "bidswitch.net",
+          "category": "advertising",
+          "text": "IPONWEB shows you ads that follow your path."
+        },
+        {
+          "domain": "smartadserver.com",
+          "category": "advertising",
+          "text": "Equativ builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr shows you ads that follow you everywhere."
+        },
+        {
+          "domain": "bidr.io",
+          "category": "advertising",
+          "text": "Beeswax builds an interest profile for web ads."
+        },
+        {
+          "domain": "openx.net",
+          "category": "advertising",
+          "text": "OpenX builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "cloudflareinsights.com",
+          "category": "analytics",
+          "text": "Cloudflare counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "tapad.com",
+          "category": "advertising",
+          "text": "Tapad builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "lijit.com",
+          "category": "advertising",
+          "text": "Sovrn builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift shows you ads based on what you like."
+        },
+        {
+          "domain": "ads.linkedin.com",
+          "category": "advertising",
+          "text": "Microsoft builds an interest profile to target ads."
+        },
+        {
+          "domain": "primis.tech",
+          "category": "advertising",
+          "text": "Primis builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "analytics.tiktok.com",
+          "category": "advertising",
+          "text": "ByteDance shows you ads based on your habits."
+        },
+        {
+          "domain": "facebook.net",
+          "category": "advertising",
+          "text": "Meta builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "pinimg.com",
+          "category": "social",
+          "text": "Pinterest tells its social network that you visited this page, even if you never click a share or like button."
+        },
+        {
+          "domain": "bat.bing.com",
+          "category": "advertising",
+          "text": "Microsoft shows you ads that match your interests."
+        },
+        {
+          "domain": "ct.pinterest.com",
+          "category": "advertising",
+          "text": "Pinterest builds an advertising profile of you. It records which pages you visit so that ads can follow you to other websites."
+        },
+        {
+          "domain": "reddit.com",
+          "category": "social",
+          "text": "Reddit tells its social network that you visited this page, even if you never click a share or like button."
+        },
+        {
+          "domain": "alb.reddit.com",
+          "category": "advertising",
+          "text": "Reddit shows you ads that follow you."
+        },
+        {
+          "domain": "facebook.com",
+          "category": "social",
+          "text": "Meta tells its social network that you visited this page, even if you never click a share or like button. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling, and typing on the page."
+        }
+      ]
+    },
+    {
+      "site": "www.mayoclinic.org",
+      "context": "health",
+      "trackers": 5,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6299,
+      "providerMs": 6293,
+      "cacheHit": true,
+      "cacheMs": 4,
+      "tokens": 889,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 5,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.6,
+      "needsWarning": true,
+      "hasWarning": true,
+      "flesch": 80.89987179487183,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9,
+      "summary": "This health page has 5 trackers and 4 types of tracking tools.",
+      "warnings": [
+        "This health site uses advertising and session recording trackers which can share your personal habits."
+      ],
+      "items": [
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust helps the site work for you."
+        },
+        {
+          "domain": "analytics.tiktok.com",
+          "category": "advertising",
+          "text": "ByteDance shows you ads based on your visit today."
+        },
+        {
+          "domain": "bat.bing.com",
+          "category": "advertising",
+          "text": "Microsoft shows you ads that follow you around."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling, and typing on the page."
+        },
+        {
+          "domain": "go-mpulse.net",
+          "category": "analytics",
+          "text": "Akamai checks the site for speed and errors."
+        }
+      ]
+    },
+    {
+      "site": "www.medicalnewstoday.com",
+      "context": "health",
+      "trackers": 28,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 6221,
+      "providerMs": 6215,
+      "cacheHit": true,
+      "cacheMs": 6,
+      "tokens": 1845,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 8,
+      "sentToModel": 20,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 1,
+      "needsWarning": true,
+      "hasWarning": true,
+      "flesch": 71.7199701848539,
+      "distinctSentenceRatio": 0.8928571428571429,
+      "wordsPerItem": 11.89655172413793,
+      "summary": "This health page has 28 trackers. They watch what you do.",
+      "warnings": [
+        "This health page shares your sensitive visits with ad and social trackers."
+      ],
+      "items": [
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows ads that follow you."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google builds an interest profile for ads."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust provides a function the site needs (cookie banner, security check, payment). It is generally low risk."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an interest profile for ads."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "doubleverify.com",
+          "category": "advertising",
+          "text": "DoubleVerify checks that ads are seen by real people and appear in safe places."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows ads that follow you."
+        },
+        {
+          "domain": "youtube.com",
+          "category": "social",
+          "text": "Google tells its social network that you visited this page, even if you never click a share or like button. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "indexww.com",
+          "category": "advertising",
+          "text": "Index Exchange builds an interest profile for ads."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "33across.com",
+          "category": "advertising",
+          "text": "33Across builds an interest profile for ads."
+        },
+        {
+          "domain": "analytics.yahoo.com",
+          "category": "analytics",
+          "text": "Yahoo counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "connatix.com",
+          "category": "advertising",
+          "text": "Connatix builds an interest profile for ads."
+        },
+        {
+          "domain": "imasdk.googleapis.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow you."
+        },
+        {
+          "domain": "2mdn.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you."
+        },
+        {
+          "domain": "sharethrough.com",
+          "category": "advertising",
+          "text": "Sharethrough shows ads that follow you."
+        },
+        {
+          "domain": "criteo.com",
+          "category": "advertising",
+          "text": "Criteo shows ads that follow you."
+        },
+        {
+          "domain": "qualtrics.com",
+          "category": "analytics",
+          "text": "Qualtrics counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics."
+        },
+        {
+          "domain": "analytics.tiktok.com",
+          "category": "advertising",
+          "text": "ByteDance builds an interest profile for ads."
+        },
+        {
+          "domain": "facebook.net",
+          "category": "advertising",
+          "text": "Meta shows ads that follow you."
+        },
+        {
+          "domain": "scorecardresearch.com",
+          "category": "analytics",
+          "text": "Comscore counts visits and measures how people use the site (pages viewed, time spent). It is usually used for statistics. It also stored a cookie in your browser."
+        },
+        {
+          "domain": "bat.bing.com",
+          "category": "advertising",
+          "text": "Microsoft shows ads that follow you."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling, and typing."
+        },
+        {
+          "domain": "reddit.com",
+          "category": "social",
+          "text": "Reddit tells its social network that you visited this page, even if you never click a share or like button."
+        },
+        {
+          "domain": "alb.reddit.com",
+          "category": "advertising",
+          "text": "Reddit builds an interest profile for ads."
+        },
+        {
+          "domain": "facebook.com",
+          "category": "social",
+          "text": "Meta tells a social network you visited."
+        }
+      ]
+    },
+    {
+      "site": "www.doktortakvimi.com",
+      "context": "health",
+      "trackers": 6,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 8173,
+      "providerMs": 8166,
+      "cacheHit": true,
+      "cacheMs": 5,
+      "tokens": 952,
+      "droppedHallucinated": 0,
+      "retries": 1,
+      "templateFilled": 0,
+      "sentToModel": 6,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.5,
+      "needsWarning": true,
+      "hasWarning": true,
+      "flesch": 78.58625000000002,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.428571428571429,
+      "summary": "This health page has 6 trackers across 4 categories to check how it works.",
+      "warnings": [
+        "This health site uses trackers that watch your personal activity."
+      ],
+      "items": [
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust helps the site work properly for you."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "bat.bing.com",
+          "category": "advertising",
+          "text": "Microsoft shows ads that follow you around the web."
+        },
+        {
+          "domain": "clarity.ms",
+          "category": "session_replay",
+          "text": "Microsoft records your clicks, scrolling and typing on the page."
+        },
+        {
+          "domain": "sentry.io",
+          "category": "analytics",
+          "text": "Sentry checks the site for errors and speed."
+        }
+      ]
+    },
+    {
+      "site": "www.garantibbva.com.tr",
+      "context": "general",
+      "trackers": 17,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 7241,
+      "providerMs": 7228,
+      "cacheHit": true,
+      "cacheMs": 12,
+      "tokens": 1616,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 17,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.9411764705882353,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 76.08176691729327,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 7.833333333333333,
+      "summary": "This page has 17 trackers across analytics and advertising categories. They collect information about your visit.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "adform.net",
+          "category": "advertising",
+          "text": "Adform shows ads built for you."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows shopping ads near you."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google serves ads around the web."
+        },
+        {
+          "domain": "adnxs.com",
+          "category": "advertising",
+          "text": "Xandr builds a profile to show ads."
+        },
+        {
+          "domain": "pubmatic.com",
+          "category": "advertising",
+          "text": "PubMatic sells ad space on pages."
+        },
+        {
+          "domain": "demdex.net",
+          "category": "advertising",
+          "text": "Adobe links your visits to show ads."
+        },
+        {
+          "domain": "agkn.com",
+          "category": "advertising",
+          "text": "Neustar matches ads to your likes."
+        },
+        {
+          "domain": "adition.com",
+          "category": "advertising",
+          "text": "Virtual Minds places ads on your screen."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk tracks what ads you see."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "teads.tv",
+          "category": "advertising",
+          "text": "Teads shows video ads to you."
+        },
+        {
+          "domain": "smaato.net",
+          "category": "advertising",
+          "text": "Smaato delivers ads to your device."
+        },
+        {
+          "domain": "3lift.com",
+          "category": "advertising",
+          "text": "TripleLift shows ads based on your interests."
+        },
+        {
+          "domain": "onetag-sys.com",
+          "category": "advertising",
+          "text": "OneTag helps pick ads for you."
+        },
+        {
+          "domain": "undertone.com",
+          "category": "advertising",
+          "text": "Undertone displays ads on pages."
+        }
+      ]
+    },
+    {
+      "site": "www.akbank.com",
+      "context": "finance",
+      "trackers": 3,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 770,
+      "providerMs": 764,
+      "cacheHit": true,
+      "cacheMs": 5,
+      "tokens": 713,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 3,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.6666666666666666,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 82.39000000000001,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 8.25,
+      "summary": "This finance page has 3 trackers, all for analytics.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "adjust.com",
+          "category": "analytics",
+          "text": "Adjust counts visits and which pages you read."
+        },
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        }
+      ]
+    },
+    {
+      "site": "www.isbank.com.tr",
+      "context": "finance",
+      "trackers": 2,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 881,
+      "providerMs": 874,
+      "cacheHit": true,
+      "cacheMs": 4,
+      "tokens": 659,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 2,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.5,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 84.9157142857143,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.666666666666666,
+      "summary": "This page has 2 analytics trackers. They measure how you use the site.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "google-analytics.com",
+          "category": "analytics",
+          "text": "Google counts visits and which pages you read."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        }
+      ]
+    },
+    {
+      "site": "www.investing.com",
+      "context": "finance",
+      "trackers": 16,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 2305,
+      "providerMs": 2299,
+      "cacheHit": true,
+      "cacheMs": 3,
+      "tokens": 1608,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 16,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.875,
+      "needsWarning": true,
+      "hasWarning": true,
+      "flesch": 81.24444444444448,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 9.647058823529411,
+      "summary": "This money page has 16 trackers across 5 groups. Many companies watch your visit.",
+      "warnings": [
+        "This money site has hidden trackers watching your personal choices."
+      ],
+      "items": [
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows you ads based on your visits."
+        },
+        {
+          "domain": "amazon-adsystem.com",
+          "category": "advertising",
+          "text": "Amazon shows you ads based on what you like."
+        },
+        {
+          "domain": "facebook.net",
+          "category": "advertising",
+          "text": "Meta shows you ads using your page visits."
+        },
+        {
+          "domain": "cloudflareinsights.com",
+          "category": "analytics",
+          "text": "Cloudflare counts visits and which pages you read."
+        },
+        {
+          "domain": "hotjar.com",
+          "category": "session_replay",
+          "text": "Hotjar records your clicks, scrolling and typing on the page."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "crwdcntrl.net",
+          "category": "advertising",
+          "text": "Lotame builds a profile to show you matching ads."
+        },
+        {
+          "domain": "id5-sync.com",
+          "category": "advertising",
+          "text": "ID5 gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "rlcdn.com",
+          "category": "advertising",
+          "text": "LiveRamp gives your browser an ID so advertisers can recognise you on other sites."
+        },
+        {
+          "domain": "taboola.com",
+          "category": "advertising",
+          "text": "Taboola shows you suggested ads and web stories."
+        },
+        {
+          "domain": "outbrain.com",
+          "category": "advertising",
+          "text": "Outbrain shows you ad links you might click."
+        },
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google places ads on the page for you to see."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust saves your cookie choices so the site works."
+        },
+        {
+          "domain": "dotomi.com",
+          "category": "advertising",
+          "text": "Epsilon shows you ads that follow you around."
+        },
+        {
+          "domain": "facebook.com",
+          "category": "social",
+          "text": "Meta tells the social network that you visited."
+        },
+        {
+          "domain": "adsrvr.org",
+          "category": "advertising",
+          "text": "The Trade Desk shows you ads based on your web habits."
+        }
+      ]
+    },
+    {
+      "site": "www.nerdwallet.com",
+      "context": "general",
+      "trackers": 6,
+      "status": 200,
+      "source": "llm:gemini-3.5-flash-lite",
+      "live": true,
+      "latencyMs": 1604,
+      "providerMs": 1597,
+      "cacheHit": true,
+      "cacheMs": 6,
+      "tokens": 937,
+      "droppedHallucinated": 0,
+      "retries": 0,
+      "templateFilled": 0,
+      "sentToModel": 6,
+      "remembered": 0,
+      "coverage": 1,
+      "categoryConsistency": 0.3333333333333333,
+      "needsWarning": false,
+      "hasWarning": false,
+      "flesch": 63.462131147541015,
+      "distinctSentenceRatio": 1,
+      "wordsPerItem": 8.857142857142858,
+      "summary": "This general page has 6 trackers spread across advertising, analytics, and essential categories.",
+      "warnings": [],
+      "items": [
+        {
+          "domain": "googlesyndication.com",
+          "category": "advertising",
+          "text": "Google builds an interest profile to show you ads."
+        },
+        {
+          "domain": "googletagmanager.com",
+          "category": "analytics",
+          "text": "Google loads other tracking tools on this page."
+        },
+        {
+          "domain": "browser-intake-datadoghq.com",
+          "category": "analytics",
+          "text": "Datadog checks the site for errors and speed."
+        },
+        {
+          "domain": "cookielaw.org",
+          "category": "essential",
+          "text": "OneTrust helps make sure the site works properly."
+        },
+        {
+          "domain": "onetrust.com",
+          "category": "essential",
+          "text": "OneTrust keeps the site running for you."
+        },
+        {
+          "domain": "doubleclick.net",
+          "category": "advertising",
+          "text": "Google shows ads that follow you around the web."
+        }
+      ]
+    }
+  ]
+}
