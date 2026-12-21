@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-05T13:04:34.959Z",
-  "chrome": "153.0.8010.12",
-  "node": "v22.23.4",
+  "date": "2026-12-21T11:54:14.331Z",
+  "chrome": "158.0.8127.107",
+  "node": "v22.23.5",
   "platform": "linux x64",
   "extensionId": "hhieocnkcjfbhnpnblkcjfdfbgeempjj",
-  "extensionVersion": "0.3.0",
+  "extensionVersion": "0.4.0",
   "passed": 17,
   "total": 17,
   "results": [
@@ -27,16 +27,16 @@
     {
       "id": "E03",
       "name": "Detection + score on news-daily.test (Daily News (analytics only))",
-      "expected": "2 trackers, 1 unknown, context news, score 89 (B)",
-      "actual": "2 trackers, 1 unknown, context news, score 89 (B)",
+      "expected": "2 trackers, 1 unknown, context news, score 92 (A)",
+      "actual": "2 trackers, 1 unknown, context news, score 92 (A)",
       "pass": true,
       "note": ""
     },
     {
       "id": "E04",
       "name": "Detection + score on saglik-forum.test (Health Forum (ads on a sensitive site))",
-      "expected": "6 trackers, 0 unknown, context health, score 0 (F), 5 anomalies",
-      "actual": "6 trackers, 0 unknown, context health, score 0 (F), 5 anomalies",
+      "expected": "6 trackers, 0 unknown, context health, score 29 (F), 5 anomalies",
+      "actual": "6 trackers, 0 unknown, context health, score 29 (F), 5 anomalies",
       "pass": true,
       "note": ""
     },
@@ -67,8 +67,8 @@
     {
       "id": "E08",
       "name": "Manual site-type override recalculates the contextual anomaly penalty",
-      "expected": "news(analytics only)->health: 89 B unchanged; shop(fingerprinting)->health: 54 D",
-      "actual": "news: 89 B; shop: 54 D",
+      "expected": "news(analytics only)->health: 92 A unchanged; shop(fingerprinting)->health: 54 D",
+      "actual": "news: 92 A; shop: 54 D",
       "pass": true,
       "note": ""
     },
@@ -76,7 +76,7 @@
       "id": "E15",
       "name": "Consent gate: first \"Translate\" shows the consent dialog; declining keeps everything on the device",
       "expected": "consent dialog shown; source \"local (no consent)\"; 0 backend explain requests",
-      "actual": "dialog shown; \"Source: local (no consent) · 0 ms\"; backend requests 0",
+      "actual": "dialog shown; \"Source: local (no consent) · 1 ms\"; backend requests 0",
       "pass": true,
       "note": ""
     },
@@ -84,7 +84,7 @@
       "id": "E09",
       "name": "Plain-language explanation from backend; repeated request served from cache",
       "expected": "first: source=template, not cached; second: cached=true; summary + anomaly warning present",
-      "actual": "first: \"Source: template · 8 ms\"; second: source=template, cached=true, 6 ms; warnings=1",
+      "actual": "first: \"Source: template · 15 ms\"; second: source=template, cached=true, 8 ms; warnings=1",
       "pass": true,
       "note": ""
     },
@@ -100,15 +100,15 @@
       "id": "E11",
       "name": "Backend stopped: extension shows offline template explanation instead of an error",
       "expected": "source=offline-fallback, non-empty summary, latency < 2000 ms",
-      "actual": "source=offline-fallback, error=\"Failed to fetch\", summary length 169, 4 ms",
+      "actual": "source=offline-fallback, error=\"Failed to fetch\", summary length 170, 4 ms",
       "pass": true,
       "note": ""
     },
     {
       "id": "E12",
       "name": "Tracker Shield: enabling \"Advertising\" blocks ad requests (declarativeNetRequest) and improves the score",
-      "expected": "all advertising requests blocked (ERR_BLOCKED_BY_CLIENT), 0 reached server; score 0 F -> 67 C",
-      "actual": "4 advertising trackers (3 non-ad requests still allowed), blocked 5/5 requests, 0 reached fixture server; score 0 F -> 67 C",
+      "expected": "all advertising requests blocked (ERR_BLOCKED_BY_CLIENT), 0 reached server; score F (unshielded) -> 67 C",
+      "actual": "4 advertising trackers (3 non-ad requests still allowed), blocked 5/5 requests, 0 reached fixture server; score 35 F -> 67 C",
       "pass": true,
       "note": ""
     },
@@ -116,7 +116,7 @@
       "id": "E14",
       "name": "Service worker stopped (CDP ServiceWorker.stopAllWorkers) and restarted: tab report is unchanged",
       "expected": "identical tracker count, score and request count before/after restart",
-      "actual": "before: 6 trackers, score 0, 9 req; worker restarted (first log line 13:04:27.809 > stop 13:04:26.258); after: 6 trackers, score 0, 9 req",
+      "actual": "before: 6 trackers, score 35, 9 req; worker restarted (first log line 11:54:06.167 > stop 11:54:04.616); after: 6 trackers, score 35, 9 req",
       "pass": true,
       "note": ""
     },
@@ -140,7 +140,7 @@
       "id": "E13",
       "name": "Performance: median page-load time on the 8-tracker health fixture, with vs without extension (n = 15 each)",
       "expected": "overhead ≤ 50 ms median",
-      "actual": "with 45.7 ms, without 28.4 ms, overhead 17.3 ms",
+      "actual": "with 63.7 ms, without 48.6 ms, overhead 15.1 ms",
       "pass": true,
       "note": ""
     }
@@ -178,7 +178,7 @@
         }
       ],
       "score": {
-        "version": "1.0",
+        "version": "1.1",
         "score": 67,
         "grade": "C",
         "breakdown": {
@@ -189,16 +189,19 @@
         },
         "anomalies": [
           "hotjar.com"
+        ],
+        "anomalyCategories": [
+          "session_replay"
         ]
       },
       "unshielded": {
-        "version": "1.0",
-        "score": 0,
+        "version": "1.1",
+        "score": 35,
         "grade": "F",
         "breakdown": {
-          "category": 68,
+          "category": 42.5,
           "cookies": 3,
-          "anomaly": 50,
+          "anomaly": 20,
           "unknown": 0
         },
         "anomalies": [
@@ -207,45 +210,49 @@
           "criteo.com",
           "hotjar.com",
           "adnxs.com"
+        ],
+        "anomalyCategories": [
+          "advertising",
+          "session_replay"
         ]
       }
     }
   },
   "timings": {
     "withExt": [
-      92.10000000009313,
-      45.700000000186265,
-      50.700000000186265,
-      53.5,
-      49.39999999990687,
-      42.60000000009313,
-      42.200000000186265,
-      48.3000000002794,
-      42,
-      37.799999999813735,
-      41.39999999990687,
-      45.299999999813735,
-      45.5,
-      52.1999999997206,
-      48.39999999990687
+      84.89999999990687,
+      63.700000000186265,
+      60.300000000046566,
+      56.60000000009313,
+      73.9000000001397,
+      54.60000000009313,
+      55.300000000046566,
+      59,
+      66.30000000004657,
+      84.9000000001397,
+      81.60000000009313,
+      60.5,
+      76.89999999990687,
+      60.5999999998603,
+      69.39999999990687
     ],
     "withoutExt": [
-      84.20000000018626,
-      28.700000000186265,
-      33.5,
-      28.399999999906868,
-      34.40000000037253,
-      27.299999999813735,
-      31.200000000186265,
-      31.299999999813735,
-      28.300000000279397,
-      27.299999999813735,
-      21.800000000279397,
-      27.200000000186265,
-      40.39999999990687,
-      27.700000000186265,
-      27.799999999813735
+      90.39999999990687,
+      50.39999999990687,
+      48.5999999998603,
+      43.60000000009313,
+      43.799999999813735,
+      42.5999999998603,
+      54.699999999953434,
+      43.0999999998603,
+      54,
+      46.800000000046566,
+      89.19999999995343,
+      37.10000000009313,
+      54.699999999953434,
+      45.9000000001397,
+      49.89999999990687
     ]
   },
-  "backendLog": "[backend] listening on http://127.0.0.1:8787 (provider=template, validation=/tmp/pt-e2e-validation.jsonl, node v22.23.4)\n[backend] explain ok: 6 trackers, context=general, source=template, 2.218 ms\n"
+  "backendLog": "[backend] listening on http://127.0.0.1:8787 (provider=template, validation=/tmp/pt-e2e-validation.jsonl, node v22.23.5)\n[backend] explain ok: 6 trackers, context=general, source=template, 5.109 ms\n"
 }
