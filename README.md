@@ -16,7 +16,7 @@ extension/            Chrome MV3 extension (load unpacked from this folder)
   popup.html/.css/.js popup UI (grade, pie chart, tracker list, explanation, shield)
   lib/                domain.js, trackerDb.js, score.js, context.js, explain.js (pure, unit-tested)
   options.html/.js    settings: AI consent, site-type sharing, validation mode
-  data/trackers.json  curated tracker dataset (306 entries, 205 organisations, 6 categories)
+  data/trackers.json  curated tracker dataset v2026.12.2 (535 entries, 391 organisations, 6 categories)
   data/psl.json       Mozilla Public Suffix List (MPL-2.0) used for eTLD+1
 backend/              zero-dependency Node.js explanation API (POST /api/v1/explain, GET /health)
 scripts/              llm-check, eval-llm (live LLM evaluation), analyze-realworld (30-site study)
