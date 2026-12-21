@@ -6,14 +6,21 @@
 //   labels.csv        manual label for every third-party registrable domain observed:
 //                     domain,label,category,company,basis   (label = tracker | non-tracker | uncertain)
 // Output: realworld-results.json and realworld-summary.md
-// Usage: npm run analyze:realworld [dir]
+// Usage: npm run analyze:realworld [dir] [--replay] [--out=name]
+//   --replay  re-detect trackers from the hosts each visit contacted with the CURRENT dataset and score formula
+//             (used to compare dataset/score versions on the same recorded visits; cookie flags are kept from the
+//             original report, newly matched trackers are assumed not to set cookies)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { setPublicSuffixRules, registrableDomain } from '../extension/lib/domain.js';
 import { computeScore, grade } from '../extension/lib/score.js';
 import { CONTEXTS } from '../extension/lib/context.js';
+import { TrackerDb } from '../extension/lib/trackerDb.js';
 
-const DIR = process.argv[2] || 'evidence/realworld';
+const ARGS = process.argv.slice(2);
+const DIR = ARGS.find(a => !a.startsWith('--')) || 'evidence/realworld';
+const REPLAY = ARGS.includes('--replay');
+const OUT = (ARGS.find(a => a.startsWith('--out=')) || '--out=realworld').slice(6);
 const read = (f) => readFileSync(path.join(DIR, f), 'utf8');
 setPublicSuffixRules(JSON.parse(readFileSync(new URL('../extension/data/psl.json', import.meta.url))).rules);
 const dataset = JSON.parse(readFileSync(new URL('../extension/data/trackers.json', import.meta.url)));
@@ -34,6 +41,22 @@ for (const r of read('reports.jsonl').split('\n').filter(Boolean).map(l => JSON.
   const prev = visitsByKey.get(k);
   // the final report (sent when the tab left the page) wins; otherwise the latest one
   if (!prev || (!prev.final && (r.final || r.reportedAt >= prev.reportedAt))) visitsByKey.set(k, r);
+}
+// --replay: rebuild trackers/unknown/score of each visit from its recorded third-party hosts
+if (REPLAY) {
+  const db = new TrackerDb(dataset);
+  for (const v of visitsByKey.values()) {
+    const cookieHosts = new Set((v.trackers || []).filter(t => t.setsCookies).flatMap(t => t.hosts));
+    const trackers = {}, unknown = {};
+    for (const h of Object.keys(v.thirdPartyHosts || {})) {
+      const hit = db.match(h);
+      if (hit) { const t = trackers[hit.domain] ||= { domain: hit.domain, company: hit.company, category: hit.category, hosts: [], setsCookies: false };
+        t.hosts.push(h); if (cookieHosts.has(h)) t.setsCookies = true; }
+      else unknown[registrableDomain(h)] = 1;
+    }
+    v.trackers = Object.values(trackers); v.unknown = unknown;
+    v.score = computeScore(v.trackers, categories, CONTEXTS[v.context] || CONTEXTS.general, Object.keys(unknown).length);
+  }
 }
 const META = groundtruth._meta || {};
 const visits = [...visitsByKey.values()].filter(v => v.totalRequests > 0 && v.startedAt >= (META.studyStart || 0)).sort((a, b) => a.startedAt - b.startedAt);
@@ -70,7 +93,7 @@ function evaluateVisit(site, v, gtHosts) {
   const refUnknown = [...observed].filter(d => !truth.has(d)).length;
   const ref = computeScore(refTrackers, categories, ctx, refUnknown);
   return { pageHost: v.pageHost, startedAt: v.startedAt, context: v.context, expectedContext: site.expectedContext,
-    score: v.score.score, grade: v.score.grade, refScore: ref.score, refGrade: ref.grade,
+    datasetVersion: v.datasetVersion, scoreVersion: v.score.version, score: v.score.score, grade: v.score.grade, refScore: ref.score, refGrade: ref.grade,
     observed: observed.size, truth: truth.size, predicted: predicted.size, tp: tp.length, fp, fn, uncertain: [...uncertain], unlabeled,
     categoryAgreement: tp.length ? catAgree / tp.length : null, gtHosts: gtSet.size, gtSeenByExtension: gtSeen, extHosts: extSet.size };
 }
@@ -104,7 +127,8 @@ const absDiff = pairs.map(r => Math.abs(r.A.score - r.B.score));
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
 const gtTotal = sum(e => e.gtHosts), gtSeen = sum(e => e.gtSeenByExtension);
 const summary = {
-  date: new Date().toISOString(), sitesPlanned: sites.length, sitesMeasured: ok.length, missing: rows.filter(r => r.missing).map(r => r.id),
+  date: new Date().toISOString(), mode: REPLAY ? 'replay' : 'live', datasetVersion: REPLAY ? dataset.version : [...new Set(ok.map(r => r.A.datasetVersion))].join(','),
+  scoreVersion: REPLAY ? ok[0]?.A.scoreVersion : [...new Set(ok.map(r => r.A.scoreVersion))].join(','), sitesPlanned: sites.length, sitesMeasured: ok.length, missing: rows.filter(r => r.missing).map(r => r.id),
   detection: { TP, FP, FN, precision, recall, f1,
     falsePositiveRate: FP / (FP + nonTrackerDomains || 1),   // share of non-tracker domains wrongly flagged
     falseNegativeRate: FN / (TP + FN || 1),                  // share of real trackers missed
@@ -123,9 +147,9 @@ const summary = {
   gradeDistribution: ok.reduce((a, r) => { a[r.A.grade] = (a[r.A.grade] || 0) + 1; return a; }, {}),
   labelling: { domainsLabelled: labels.size, unlabeledObserved: [...new Set(ok.flatMap(r => r.A.unlabeled))] }
 };
-writeFileSync(path.join(DIR, 'realworld-results.json'), JSON.stringify({ summary, rows }, null, 2));
+writeFileSync(path.join(DIR, `${OUT}-results.json`), JSON.stringify({ summary, rows }, null, 2));
 const pctf = (x) => `${(x * 100).toFixed(1)} %`;
-const md = [`# Real-website study results (${summary.date.slice(0, 10)})`, '',
+const md = [`# Real-website study results (${summary.date.slice(0, 10)}, ${summary.mode}: dataset ${summary.datasetVersion}, score ${summary.scoreVersion})`, '',
   `Sites measured: ${ok.length}/${sites.length}${summary.missing.length ? ` (missing: ${summary.missing.join(', ')})` : ''}`, '',
   `Detection (visit A, registrable-domain level): TP ${TP}, FP ${FP}, FN ${FN} — precision ${pctf(precision)}, recall ${pctf(recall)}, F1 ${pctf(f1)}`,
   `False-positive rate ${pctf(summary.detection.falsePositiveRate)}, false-negative rate ${pctf(summary.detection.falseNegativeRate)}, category agreement ${pctf(summary.detection.categoryAgreement)}`,
@@ -136,5 +160,5 @@ const md = [`# Real-website study results (${summary.date.slice(0, 10)})`, '',
   '| ID | Site | Type (exp → got) | Grade A/B | Ref | 3rd-party domains | Trackers (truth) | TP | FP | FN |', '|---|---|---|---|---|---|---|---|---|---|',
   ...rows.map(r => r.missing ? `| ${r.id} | ${r.url} | – | not measured | | | | | | |` :
     `| ${r.id} | ${r.A.pageHost} | ${r.A.expectedContext} → ${r.A.context} | ${r.A.grade} ${r.A.score} / ${r.B ? `${r.B.grade} ${r.B.score}` : '–'} | ${r.A.refGrade} ${r.A.refScore} | ${r.A.observed} | ${r.A.truth} | ${r.A.tp} | ${r.A.fp.length} | ${r.A.fn.length} |`)];
-writeFileSync(path.join(DIR, 'realworld-summary.md'), md.join('\n'));
+writeFileSync(path.join(DIR, `${OUT}-summary.md`), md.join('\n'));
 console.log(md.slice(0, 10).join('\n'));

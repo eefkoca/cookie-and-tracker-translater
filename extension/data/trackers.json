@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.1",
-  "description": "Curated tracker dataset for Cookie and Tracker Translator. Each entry maps a registrable domain (or a more specific host) to the owning organisation and one user-facing behavioural category. Categories were assigned manually by the project author; public lists (Disconnect Tracking Protection, DuckDuckGo Tracker Radar, CC BY-NC-SA 4.0) were consulted as references only and no data was copied. Entries with note \"fraud / bot detection\" fingerprint devices for security purposes; they are still scored as fingerprinting but the explanation mentions the security purpose.",
+  "version": "2026.12.2",
+  "description": "Curated tracker dataset (v2026.12.2: +230 entries — long-tail advertising technology found in the Report #3 study and well-known services from domain knowledge; pinimg.com removed because tracking happens at ct.pinterest.com) for Cookie and Tracker Translator. Each entry maps a registrable domain (or a more specific host) to the owning organisation and one user-facing behavioural category. Categories were assigned manually by the project author; public lists (Disconnect Tracking Protection, DuckDuckGo Tracker Radar, CC BY-NC-SA 4.0) were consulted as references only and no data was copied. Entries with note \"fraud / bot detection\" fingerprint devices for security purposes; they are still scored as fingerprinting but the explanation mentions the security purpose.",
   "categories": {
     "advertising": {
       "label": "Advertising / Marketing",
@@ -1343,11 +1343,6 @@
       "category": "social"
     },
     {
-      "domain": "pinimg.com",
-      "company": "Pinterest",
-      "category": "social"
-    },
-    {
       "domain": "fbcdn.net",
       "company": "Meta",
       "category": "social"
@@ -1582,6 +1577,1160 @@
     {
       "domain": "trustcommander.net",
       "company": "Commanders Act",
+      "category": "essential"
+    },
+    {
+      "domain": "1rx.io",
+      "company": "RhythmOne (Unruly)",
+      "category": "advertising"
+    },
+    {
+      "domain": "360playvid.com",
+      "company": "360Playvid",
+      "category": "advertising"
+    },
+    {
+      "domain": "360playvid.info",
+      "company": "360Playvid",
+      "category": "advertising"
+    },
+    {
+      "domain": "a-mo.net",
+      "company": "A Mo",
+      "category": "advertising"
+    },
+    {
+      "domain": "a-mx.com",
+      "company": "A Mx",
+      "category": "advertising"
+    },
+    {
+      "domain": "acuityplatform.com",
+      "company": "AcuityAds",
+      "category": "advertising"
+    },
+    {
+      "domain": "ad-delivery.net",
+      "company": "Ad Delivery",
+      "category": "advertising"
+    },
+    {
+      "domain": "ad-plus.com.tr",
+      "company": "AdPlus",
+      "category": "advertising"
+    },
+    {
+      "domain": "adcluster.com.tr",
+      "company": "Adcluster",
+      "category": "advertising"
+    },
+    {
+      "domain": "adgrx.com",
+      "company": "AdGear (Samsung Ads)",
+      "category": "advertising"
+    },
+    {
+      "domain": "adhouse.pro",
+      "company": "AdHouse",
+      "category": "advertising"
+    },
+    {
+      "domain": "adhouseapi.com",
+      "company": "AdHouse",
+      "category": "advertising"
+    },
+    {
+      "domain": "aditude.cloud",
+      "company": "Aditude",
+      "category": "advertising"
+    },
+    {
+      "domain": "aditude.io",
+      "company": "Aditude",
+      "category": "advertising"
+    },
+    {
+      "domain": "admanmedia.com",
+      "company": "Admanmedia",
+      "category": "advertising"
+    },
+    {
+      "domain": "admixer.net",
+      "company": "Admixer",
+      "category": "advertising"
+    },
+    {
+      "domain": "admost.com",
+      "company": "AdMost",
+      "category": "advertising"
+    },
+    {
+      "domain": "adtrafficquality.google",
+      "company": "Google",
+      "category": "advertising"
+    },
+    {
+      "domain": "adventori.com",
+      "company": "Adventori",
+      "category": "advertising"
+    },
+    {
+      "domain": "amxrtb.com",
+      "company": "Amxrtb",
+      "category": "advertising"
+    },
+    {
+      "domain": "andbeyond.media",
+      "company": "AndBeyond.Media",
+      "category": "advertising"
+    },
+    {
+      "domain": "appboycdn.com",
+      "company": "Braze",
+      "category": "advertising"
+    },
+    {
+      "domain": "appsflyersdk.com",
+      "company": "AppsFlyer",
+      "category": "analytics"
+    },
+    {
+      "domain": "ay.delivery",
+      "company": "Assertive Yield",
+      "category": "advertising"
+    },
+    {
+      "domain": "bidgx.com",
+      "company": "Bidgx",
+      "category": "advertising"
+    },
+    {
+      "domain": "analitik.bik.gov.tr",
+      "company": "Basın İlan Kurumu (audience measurement)",
+      "category": "analytics"
+    },
+    {
+      "domain": "blismedia.com",
+      "company": "Blis",
+      "category": "advertising"
+    },
+    {
+      "domain": "bmtrcs.com",
+      "company": "Bmtrcs",
+      "category": "advertising"
+    },
+    {
+      "domain": "bounceexchange.com",
+      "company": "Wunderkind",
+      "category": "advertising"
+    },
+    {
+      "domain": "bouncex.net",
+      "company": "Wunderkind",
+      "category": "advertising"
+    },
+    {
+      "domain": "brandmetrics.com",
+      "company": "Brand Metrics",
+      "category": "advertising"
+    },
+    {
+      "domain": "brightline.tv",
+      "company": "Brightline",
+      "category": "advertising"
+    },
+    {
+      "domain": "btloader.com",
+      "company": "Blockthrough",
+      "category": "advertising"
+    },
+    {
+      "domain": "btmessage.com",
+      "company": "Blockthrough",
+      "category": "advertising"
+    },
+    {
+      "domain": "bttrack.com",
+      "company": "Blockthrough",
+      "category": "advertising"
+    },
+    {
+      "domain": "cadent.com",
+      "company": "Cadent",
+      "category": "advertising"
+    },
+    {
+      "domain": "captcha-delivery.com",
+      "company": "DataDome",
+      "category": "fingerprinting",
+      "note": "fraud / bot detection"
+    },
+    {
+      "domain": "celtra.com",
+      "company": "Celtra",
+      "category": "advertising"
+    },
+    {
+      "domain": "company-target.com",
+      "company": "Demandbase",
+      "category": "advertising"
+    },
+    {
+      "domain": "connectad.io",
+      "company": "ConnectAd",
+      "category": "advertising"
+    },
+    {
+      "domain": "convertexperiments.com",
+      "company": "Convert",
+      "category": "analytics"
+    },
+    {
+      "domain": "copper6.com",
+      "company": "Copper6",
+      "category": "advertising"
+    },
+    {
+      "domain": "creativecdn.com",
+      "company": "RTB House",
+      "category": "advertising"
+    },
+    {
+      "domain": "dataroid.com",
+      "company": "Dataroid",
+      "category": "analytics"
+    },
+    {
+      "domain": "deepintent.com",
+      "company": "DeepIntent",
+      "category": "advertising"
+    },
+    {
+      "domain": "digitalaudience.io",
+      "company": "Digital Audience",
+      "category": "advertising"
+    },
+    {
+      "domain": "dmxleo.com",
+      "company": "Dailymotion",
+      "category": "advertising"
+    },
+    {
+      "domain": "dv.tech",
+      "company": "DoubleVerify",
+      "category": "advertising"
+    },
+    {
+      "domain": "e-volution.ai",
+      "company": "e-volution.ai",
+      "category": "advertising"
+    },
+    {
+      "domain": "edigitalsurvey.com",
+      "company": "eDigital Research",
+      "category": "analytics"
+    },
+    {
+      "domain": "eu-1-id5-sync.com",
+      "company": "ID5",
+      "category": "advertising"
+    },
+    {
+      "domain": "extend.tv",
+      "company": "Extend",
+      "category": "advertising"
+    },
+    {
+      "domain": "fastclick.net",
+      "company": "Conversant (Epsilon)",
+      "category": "advertising"
+    },
+    {
+      "domain": "fout.jp",
+      "company": "FreakOut",
+      "category": "advertising"
+    },
+    {
+      "domain": "fwmrm.net",
+      "company": "FreeWheel",
+      "category": "advertising"
+    },
+    {
+      "domain": "getrockerbox.com",
+      "company": "Rockerbox",
+      "category": "advertising"
+    },
+    {
+      "domain": "hadronid.net",
+      "company": "Audigent (Hadron ID)",
+      "category": "advertising"
+    },
+    {
+      "domain": "hightouch-events.com",
+      "company": "Hightouch",
+      "category": "analytics"
+    },
+    {
+      "domain": "htlbid.com",
+      "company": "Hashtag Labs",
+      "category": "advertising"
+    },
+    {
+      "domain": "id5-tech.io",
+      "company": "ID5",
+      "category": "advertising"
+    },
+    {
+      "domain": "infolinks.com",
+      "company": "Infolinks",
+      "category": "advertising"
+    },
+    {
+      "domain": "ingage.tech",
+      "company": "Ingage",
+      "category": "advertising"
+    },
+    {
+      "domain": "iqm.com",
+      "company": "IQM",
+      "category": "advertising"
+    },
+    {
+      "domain": "ispot.tv",
+      "company": "iSpot.tv",
+      "category": "analytics"
+    },
+    {
+      "domain": "iteratehq.com",
+      "company": "Iterate",
+      "category": "analytics"
+    },
+    {
+      "domain": "jwpltx.com",
+      "company": "JW Player",
+      "category": "analytics"
+    },
+    {
+      "domain": "ladsp.com",
+      "company": "Ladsp",
+      "category": "advertising"
+    },
+    {
+      "domain": "loopme.me",
+      "company": "LoopMe",
+      "category": "advertising"
+    },
+    {
+      "domain": "mediago.io",
+      "company": "MediaGo",
+      "category": "advertising"
+    },
+    {
+      "domain": "mediamelon.com",
+      "company": "MediaMelon",
+      "category": "analytics"
+    },
+    {
+      "domain": "mediarithmics.com",
+      "company": "mediarithmics",
+      "category": "advertising"
+    },
+    {
+      "domain": "mediavine.com",
+      "company": "Mediavine",
+      "category": "advertising"
+    },
+    {
+      "domain": "medyanetads.com",
+      "company": "Medyanet",
+      "category": "advertising"
+    },
+    {
+      "domain": "membrana-cdn.media",
+      "company": "Membrana",
+      "category": "advertising"
+    },
+    {
+      "domain": "membrana.media",
+      "company": "Membrana",
+      "category": "advertising"
+    },
+    {
+      "domain": "merchant-center-analytics.goog",
+      "company": "Google",
+      "category": "analytics"
+    },
+    {
+      "domain": "minutemedia-prebid.com",
+      "company": "Minute Media",
+      "category": "advertising"
+    },
+    {
+      "domain": "missena.io",
+      "company": "Missena",
+      "category": "advertising"
+    },
+    {
+      "domain": "ml314.com",
+      "company": "Bombora",
+      "category": "advertising"
+    },
+    {
+      "domain": "mobilefuse.com",
+      "company": "MobileFuse",
+      "category": "advertising"
+    },
+    {
+      "domain": "mookie1.com",
+      "company": "Xaxis",
+      "category": "advertising"
+    },
+    {
+      "domain": "mrf.io",
+      "company": "Marfeel",
+      "category": "analytics"
+    },
+    {
+      "domain": "netmera-web.com",
+      "company": "Netmera",
+      "category": "advertising"
+    },
+    {
+      "domain": "netmera.com",
+      "company": "Netmera",
+      "category": "advertising"
+    },
+    {
+      "domain": "newsroom.bi",
+      "company": "Newsroom",
+      "category": "analytics"
+    },
+    {
+      "domain": "nextmillmedia.com",
+      "company": "Next Millennium",
+      "category": "advertising"
+    },
+    {
+      "domain": "ninthdecimal.com",
+      "company": "InMarket (NinthDecimal)",
+      "category": "advertising"
+    },
+    {
+      "domain": "omnitagjs.com",
+      "company": "Adyoulike",
+      "category": "advertising"
+    },
+    {
+      "domain": "onaudience.com",
+      "company": "OnAudience",
+      "category": "advertising"
+    },
+    {
+      "domain": "onelink.me",
+      "company": "AppsFlyer",
+      "category": "analytics"
+    },
+    {
+      "domain": "openxcdn.net",
+      "company": "OpenX",
+      "category": "advertising"
+    },
+    {
+      "domain": "adx.opera.com",
+      "company": "Opera Ads",
+      "category": "advertising"
+    },
+    {
+      "domain": "oa.opera.com",
+      "company": "Opera Ads",
+      "category": "advertising"
+    },
+    {
+      "domain": "optable.co",
+      "company": "Optable",
+      "category": "advertising"
+    },
+    {
+      "domain": "pbxai.com",
+      "company": "Pbxai",
+      "category": "advertising"
+    },
+    {
+      "domain": "perfdrive.com",
+      "company": "Radware Bot Manager",
+      "category": "fingerprinting",
+      "note": "fraud / bot detection"
+    },
+    {
+      "domain": "pisano.com.tr",
+      "company": "Pisano",
+      "category": "analytics"
+    },
+    {
+      "domain": "pixad.com.tr",
+      "company": "Pixad",
+      "category": "advertising"
+    },
+    {
+      "domain": "plista.com",
+      "company": "plista",
+      "category": "advertising"
+    },
+    {
+      "domain": "pmbmonetize.live",
+      "company": "Pmbmonetize",
+      "category": "advertising"
+    },
+    {
+      "domain": "postrelease.com",
+      "company": "Nativo",
+      "category": "advertising"
+    },
+    {
+      "domain": "presage.io",
+      "company": "Ogury",
+      "category": "advertising"
+    },
+    {
+      "domain": "prmutv.co",
+      "company": "Permutive",
+      "category": "advertising"
+    },
+    {
+      "domain": "redditstatic.com",
+      "company": "Reddit",
+      "category": "advertising"
+    },
+    {
+      "domain": "reklamup.com",
+      "company": "ReklamUp",
+      "category": "advertising"
+    },
+    {
+      "domain": "relateddigital.com",
+      "company": "Related Digital",
+      "category": "advertising"
+    },
+    {
+      "domain": "resetdigital.co",
+      "company": "Reset Digital",
+      "category": "advertising"
+    },
+    {
+      "domain": "rezync.com",
+      "company": "Zeta Global",
+      "category": "advertising"
+    },
+    {
+      "domain": "rkdms.com",
+      "company": "Rkdms",
+      "category": "advertising"
+    },
+    {
+      "domain": "rtb.mx",
+      "company": "Rtb",
+      "category": "advertising"
+    },
+    {
+      "domain": "rtbhouse.com",
+      "company": "RTB House",
+      "category": "advertising"
+    },
+    {
+      "domain": "sail-horizon.com",
+      "company": "Sailthru",
+      "category": "advertising"
+    },
+    {
+      "domain": "sail-personalize.com",
+      "company": "Sailthru",
+      "category": "advertising"
+    },
+    {
+      "domain": "samba.tv",
+      "company": "Samba TV",
+      "category": "advertising"
+    },
+    {
+      "domain": "samplicio.us",
+      "company": "Cint (Samplicious)",
+      "category": "analytics"
+    },
+    {
+      "domain": "sascdn.com",
+      "company": "Equativ (Smart AdServer)",
+      "category": "advertising"
+    },
+    {
+      "domain": "semasio.net",
+      "company": "Semasio",
+      "category": "advertising"
+    },
+    {
+      "domain": "shb-sync.com",
+      "company": "Shb Sync",
+      "category": "advertising"
+    },
+    {
+      "domain": "sitescout.com",
+      "company": "Basis (SiteScout)",
+      "category": "advertising"
+    },
+    {
+      "domain": "smartytech.io",
+      "company": "Smartytech",
+      "category": "advertising"
+    },
+    {
+      "domain": "smartytouch.co",
+      "company": "Smartytouch",
+      "category": "advertising"
+    },
+    {
+      "domain": "smilewanted.com",
+      "company": "SmileWanted",
+      "category": "advertising"
+    },
+    {
+      "domain": "sonobi.com",
+      "company": "Sonobi",
+      "category": "advertising"
+    },
+    {
+      "domain": "spotim.market",
+      "company": "OpenWeb",
+      "category": "advertising"
+    },
+    {
+      "domain": "springserve.com",
+      "company": "SpringServe",
+      "category": "advertising"
+    },
+    {
+      "domain": "stackadapt.com",
+      "company": "StackAdapt",
+      "category": "advertising"
+    },
+    {
+      "domain": "stickyadstv.com",
+      "company": "FreeWheel",
+      "category": "advertising"
+    },
+    {
+      "domain": "technoratimedia.com",
+      "company": "Technorati",
+      "category": "advertising"
+    },
+    {
+      "domain": "the-ozone-project.com",
+      "company": "Ozone Project",
+      "category": "advertising"
+    },
+    {
+      "domain": "thisisdax.com",
+      "company": "DAX (Global)",
+      "category": "advertising"
+    },
+    {
+      "domain": "thrtle.com",
+      "company": "Throtle",
+      "category": "advertising"
+    },
+    {
+      "domain": "tiktokw.us",
+      "company": "TikTok",
+      "category": "advertising"
+    },
+    {
+      "domain": "tremorhub.com",
+      "company": "Nexxen (Tremor)",
+      "category": "advertising"
+    },
+    {
+      "domain": "tribalfusion.com",
+      "company": "Exponential (Tribal Fusion)",
+      "category": "advertising"
+    },
+    {
+      "domain": "truoptik.com",
+      "company": "TransUnion (Tru Optik)",
+      "category": "advertising"
+    },
+    {
+      "domain": "turn.com",
+      "company": "Amobee (Turn)",
+      "category": "advertising"
+    },
+    {
+      "domain": "tvsquared.com",
+      "company": "Innovid (TVSquared)",
+      "category": "analytics"
+    },
+    {
+      "domain": "udmserve.net",
+      "company": "Underdog Media",
+      "category": "advertising"
+    },
+    {
+      "domain": "unrulymedia.com",
+      "company": "Nexxen (Unruly)",
+      "category": "advertising"
+    },
+    {
+      "domain": "useinsider.com",
+      "company": "Insider",
+      "category": "advertising"
+    },
+    {
+      "domain": "userreport.com",
+      "company": "AudienceProject",
+      "category": "analytics"
+    },
+    {
+      "domain": "w55c.net",
+      "company": "DataXu (Roku)",
+      "category": "advertising"
+    },
+    {
+      "domain": "weborama.fr",
+      "company": "Weborama",
+      "category": "advertising"
+    },
+    {
+      "domain": "webvisor.org",
+      "company": "Yandex",
+      "category": "session_replay"
+    },
+    {
+      "domain": "ssp.wp.pl",
+      "company": "Wirtualna Polska",
+      "category": "advertising"
+    },
+    {
+      "domain": "y-medialink.com",
+      "company": "Y Medialink",
+      "category": "advertising"
+    },
+    {
+      "domain": "pbs.yahoo.com",
+      "company": "Yahoo",
+      "category": "advertising"
+    },
+    {
+      "domain": "mc.yandex.com",
+      "company": "Yandex",
+      "category": "analytics"
+    },
+    {
+      "domain": "mc.yandex.com.tr",
+      "company": "Yandex",
+      "category": "analytics"
+    },
+    {
+      "domain": "yellowblue.io",
+      "company": "Yellowblue",
+      "category": "advertising"
+    },
+    {
+      "domain": "zeotap.com",
+      "company": "Zeotap",
+      "category": "advertising"
+    },
+    {
+      "domain": "adtelligent.com",
+      "company": "Adtelligent",
+      "category": "advertising"
+    },
+    {
+      "domain": "aniview.com",
+      "company": "Aniview",
+      "category": "advertising"
+    },
+    {
+      "domain": "betweendigital.com",
+      "company": "Between Digital",
+      "category": "advertising"
+    },
+    {
+      "domain": "bfmio.com",
+      "company": "Beachfront",
+      "category": "advertising"
+    },
+    {
+      "domain": "bidtellect.com",
+      "company": "Bidtellect",
+      "category": "advertising"
+    },
+    {
+      "domain": "cpx.to",
+      "company": "Cross Pixel",
+      "category": "advertising"
+    },
+    {
+      "domain": "districtm.io",
+      "company": "District M",
+      "category": "advertising"
+    },
+    {
+      "domain": "e-planning.net",
+      "company": "e-planning",
+      "category": "advertising"
+    },
+    {
+      "domain": "eyeota.net",
+      "company": "Eyeota",
+      "category": "advertising"
+    },
+    {
+      "domain": "adyoulike.com",
+      "company": "Adyoulike",
+      "category": "advertising"
+    },
+    {
+      "domain": "intentiq.com",
+      "company": "Intent IQ",
+      "category": "advertising"
+    },
+    {
+      "domain": "justpremium.com",
+      "company": "JustPremium",
+      "category": "advertising"
+    },
+    {
+      "domain": "kueezrtb.com",
+      "company": "Kueez",
+      "category": "advertising"
+    },
+    {
+      "domain": "lkqd.net",
+      "company": "LKQD",
+      "category": "advertising"
+    },
+    {
+      "domain": "nexx360.io",
+      "company": "Nexx360",
+      "category": "advertising"
+    },
+    {
+      "domain": "owneriq.net",
+      "company": "OwnerIQ",
+      "category": "advertising"
+    },
+    {
+      "domain": "pubmine.com",
+      "company": "Automattic (WordAds)",
+      "category": "advertising"
+    },
+    {
+      "domain": "smartclip.net",
+      "company": "smartclip",
+      "category": "advertising"
+    },
+    {
+      "domain": "tidaltv.com",
+      "company": "Nexxen (Tremor)",
+      "category": "advertising"
+    },
+    {
+      "domain": "vidazoo.com",
+      "company": "Vidazoo",
+      "category": "advertising"
+    },
+    {
+      "domain": "adhese.com",
+      "company": "Adhese",
+      "category": "advertising"
+    },
+    {
+      "domain": "adpushup.com",
+      "company": "AdPushup",
+      "category": "advertising"
+    },
+    {
+      "domain": "audienceproject.com",
+      "company": "AudienceProject",
+      "category": "advertising"
+    },
+    {
+      "domain": "bidtheatre.com",
+      "company": "BidTheatre",
+      "category": "advertising"
+    },
+    {
+      "domain": "colossusssp.com",
+      "company": "Colossus SSP",
+      "category": "advertising"
+    },
+    {
+      "domain": "conversantmedia.com",
+      "company": "Conversant (Epsilon)",
+      "category": "advertising"
+    },
+    {
+      "domain": "dianomi.com",
+      "company": "Dianomi",
+      "category": "advertising"
+    },
+    {
+      "domain": "ezoic.net",
+      "company": "Ezoic",
+      "category": "advertising"
+    },
+    {
+      "domain": "ezodn.com",
+      "company": "Ezoic",
+      "category": "advertising"
+    },
+    {
+      "domain": "gamoshi.io",
+      "company": "Gamoshi",
+      "category": "advertising"
+    },
+    {
+      "domain": "iasds01.com",
+      "company": "Integral Ad Science",
+      "category": "advertising"
+    },
+    {
+      "domain": "inskinad.com",
+      "company": "InSkin Media",
+      "category": "advertising"
+    },
+    {
+      "domain": "invibes.com",
+      "company": "Invibes",
+      "category": "advertising"
+    },
+    {
+      "domain": "lockerdome.com",
+      "company": "LockerDome",
+      "category": "advertising"
+    },
+    {
+      "domain": "nobid.io",
+      "company": "NoBid",
+      "category": "advertising"
+    },
+    {
+      "domain": "optidigital.com",
+      "company": "Optidigital",
+      "category": "advertising"
+    },
+    {
+      "domain": "playwire.com",
+      "company": "Playwire",
+      "category": "advertising"
+    },
+    {
+      "domain": "rhythmone.com",
+      "company": "RhythmOne (Unruly)",
+      "category": "advertising"
+    },
+    {
+      "domain": "smartyads.com",
+      "company": "SmartyAds",
+      "category": "advertising"
+    },
+    {
+      "domain": "tappx.com",
+      "company": "Tappx",
+      "category": "advertising"
+    },
+    {
+      "domain": "vdo.ai",
+      "company": "VDO.AI",
+      "category": "advertising"
+    },
+    {
+      "domain": "visx.net",
+      "company": "YOC (VIS.X)",
+      "category": "advertising"
+    },
+    {
+      "domain": "adnami.io",
+      "company": "Adnami",
+      "category": "advertising"
+    },
+    {
+      "domain": "audigent.com",
+      "company": "Audigent",
+      "category": "advertising"
+    },
+    {
+      "domain": "clickagy.com",
+      "company": "Clickagy",
+      "category": "advertising"
+    },
+    {
+      "domain": "navdmp.com",
+      "company": "Navegg",
+      "category": "advertising"
+    },
+    {
+      "domain": "disqusads.com",
+      "company": "Disqus",
+      "category": "advertising"
+    },
+    {
+      "domain": "adsensecustomsearchads.com",
+      "company": "Google",
+      "category": "advertising"
+    },
+    {
+      "domain": "moatpixel.com",
+      "company": "Oracle Moat",
+      "category": "advertising"
+    },
+    {
+      "domain": "dvtps.com",
+      "company": "DoubleVerify",
+      "category": "advertising"
+    },
+    {
+      "domain": "extremereach.io",
+      "company": "Extreme Reach",
+      "category": "advertising"
+    },
+    {
+      "domain": "jivox.com",
+      "company": "Jivox",
+      "category": "advertising"
+    },
+    {
+      "domain": "adcolony.com",
+      "company": "AdColony",
+      "category": "advertising"
+    },
+    {
+      "domain": "ironsrc.com",
+      "company": "ironSource",
+      "category": "advertising"
+    },
+    {
+      "domain": "liftoff.io",
+      "company": "Liftoff",
+      "category": "advertising"
+    },
+    {
+      "domain": "moloco.com",
+      "company": "Moloco",
+      "category": "advertising"
+    },
+    {
+      "domain": "bidmachine.io",
+      "company": "BidMachine",
+      "category": "advertising"
+    },
+    {
+      "domain": "adhood.com",
+      "company": "Adhood",
+      "category": "advertising"
+    },
+    {
+      "domain": "q.quora.com",
+      "company": "Quora",
+      "category": "advertising"
+    },
+    {
+      "domain": "adform.com",
+      "company": "Adform",
+      "category": "advertising"
+    },
+    {
+      "domain": "yieldlove.com",
+      "company": "Yieldlove",
+      "category": "advertising"
+    },
+    {
+      "domain": "segmentify.com",
+      "company": "Segmentify",
+      "category": "analytics"
+    },
+    {
+      "domain": "visilabs.net",
+      "company": "Related Digital (Visilabs)",
+      "category": "analytics"
+    },
+    {
+      "domain": "blueconic.net",
+      "company": "BlueConic",
+      "category": "analytics"
+    },
+    {
+      "domain": "dynamicyield.com",
+      "company": "Dynamic Yield",
+      "category": "analytics"
+    },
+    {
+      "domain": "mxpnl.com",
+      "company": "Mixpanel",
+      "category": "analytics"
+    },
+    {
+      "domain": "snplow.net",
+      "company": "Snowplow",
+      "category": "analytics"
+    },
+    {
+      "domain": "gosquared.com",
+      "company": "GoSquared",
+      "category": "analytics"
+    },
+    {
+      "domain": "hm.baidu.com",
+      "company": "Baidu",
+      "category": "analytics"
+    },
+    {
+      "domain": "cnzz.com",
+      "company": "Umeng (CNZZ)",
+      "category": "analytics"
+    },
+    {
+      "domain": "conviva.com",
+      "company": "Conviva",
+      "category": "analytics"
+    },
+    {
+      "domain": "metrics.brightcove.com",
+      "company": "Brightcove",
+      "category": "analytics"
+    },
+    {
+      "domain": "akstat.io",
+      "company": "Akamai mPulse",
+      "category": "analytics"
+    },
+    {
+      "domain": "fpjscdn.net",
+      "company": "Fingerprint",
+      "category": "fingerprinting",
+      "note": "fraud / bot detection"
+    },
+    {
+      "domain": "kaxsdc.com",
+      "company": "Kount",
+      "category": "fingerprinting",
+      "note": "fraud / bot detection"
+    },
+    {
+      "domain": "privacy-mgmt.com",
+      "company": "Sourcepoint",
+      "category": "essential"
+    },
+    {
+      "domain": "sp-prod.net",
+      "company": "Sourcepoint",
+      "category": "essential"
+    },
+    {
+      "domain": "consensu.org",
+      "company": "IAB Europe TCF",
+      "category": "essential"
+    },
+    {
+      "domain": "fundingchoicesmessages.google.com",
+      "company": "Google (consent messages)",
       "category": "essential"
     }
   ]
