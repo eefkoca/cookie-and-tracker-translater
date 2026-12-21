@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cookie and Tracker Translator",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Detects third-party trackers and cookies and translates what they do into plain language.",
   "background": {
     "service_worker": "background.js",

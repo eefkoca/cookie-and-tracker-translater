@@ -34,8 +34,20 @@ export function splitForLlm(trackers, maxTrackers) {
 //   OpenAI:        LLM_BASE_URL=https://api.openai.com/v1                               LLM_MODEL=gpt-4o-mini
 // Optional request parameters (response_format, reasoning_effort) are dropped automatically if the endpoint rejects them.
 // One retry is made for HTTP 429/503 within the same time budget (Report #3 live evaluation showed transient 503s).
+// Sentence memory (Report #4): a tracker's sentence depends only on the company, category and role, not on the page,
+// so a sentence written once by the model is reused on later pages. Only trackers without a remembered sentence are
+// sent to the model (shorter output = lower latency); if all are remembered, no model call is made. The memory holds no
+// browsing data (no page, no user), is kept in RAM only and is bypassed by the X-PT-No-Cache header.
+export class SentenceMemory {
+  constructor(max = 5000) { this.max = max; this.map = new Map(); this.hits = 0; }
+  key(t, locale) { return `${t.domain}|${t.category}|${t.note || ''}|${locale || 'en'}`; }
+  get(t, locale) { const k = this.key(t, locale); const v = this.map.get(k); if (v) { this.map.delete(k); this.map.set(k, v); this.hits++; } return v; }
+  set(t, locale, text) { const k = this.key(t, locale); this.map.delete(k); this.map.set(k, text); if (this.map.size > this.max) this.map.delete(this.map.keys().next().value); }
+}
+
 export function makeLlmProvider({ apiKey, baseUrl = 'https://api.openai.com/v1', model = 'gpt-4o-mini', timeoutMs = 25000, maxTrackers = 30,
-                                  reasoningEffort = process.env.LLM_REASONING_EFFORT, fetchImpl = fetch, sleep = (ms) => new Promise(r => setTimeout(r, ms)) }) {
+                                  reasoningEffort = process.env.LLM_REASONING_EFFORT, fetchImpl = fetch, sleep = (ms) => new Promise(r => setTimeout(r, ms)),
+                                  memory = new SentenceMemory() }) {
   baseUrl = baseUrl.replace(/\/+$/, '');
   let useResponseFormat = true, useReasoning = !!reasoningEffort;
   async function call(req, budgetMs) {
@@ -55,11 +67,21 @@ export function makeLlmProvider({ apiKey, baseUrl = 'https://api.openai.com/v1',
   }
   return {
     name: `llm:${model}`,
-    async explain(fullReq) {
+    async explain(fullReq, { noCache = false } = {}) {
       const started = Date.now();
       const left = () => timeoutMs - (Date.now() - started);
-      const { llm, rest } = splitForLlm(fullReq.trackers, maxTrackers);
-      const req = { ...fullReq, trackers: llm, totalTrackers: fullReq.trackers.length };
+      const remembered = new Map();
+      if (!noCache) for (const t of fullReq.trackers) { const s = memory.get(t, fullReq.locale); if (s) remembered.set(t.domain, s); }
+      const fresh = fullReq.trackers.filter(t => !remembered.has(t.domain));
+      const memItems = fullReq.trackers.filter(t => remembered.has(t.domain)).map(t => ({ domain: t.domain, category: t.category, text: remembered.get(t.domain) }));
+      if (!fresh.length) {   // every sentence known: no model call; summary and warning from the deterministic template
+        const tpl = templateExplain(fullReq);
+        return { explanation: { summary: tpl.summary, items: memItems, warnings: tpl.warnings },
+                 meta: { providerMs: Date.now() - started, droppedItems: 0, usage: null, sentToModel: 0, templateFilled: 0, retries: 0, remembered: memItems.length } };
+      }
+      const { llm, rest } = splitForLlm(fresh, maxTrackers);
+      const pageCategories = {}; for (const t of fullReq.trackers) pageCategories[t.category] = (pageCategories[t.category] || 0) + 1;
+      const req = { ...fullReq, trackers: llm, totalTrackers: fullReq.trackers.length, pageCategories };
       let res = await call(req, left()), retries = 0;
       if (res.status === 400 && (useResponseFormat || useReasoning)) {   // endpoint does not support an optional parameter
         useResponseFormat = false; useReasoning = false;
@@ -79,13 +101,16 @@ export function makeLlmProvider({ apiKey, baseUrl = 'https://api.openai.com/v1',
       const before = parsed.items.length;
       parsed.items = parsed.items.filter(i => i && typeof i.text === 'string' && allowed.has(i.domain));
       parsed.warnings = Array.isArray(parsed.warnings) ? parsed.warnings.filter(w => typeof w === 'string') : [];
+      for (const i of parsed.items) { const t = llm.find(x => x.domain === i.domain); if (t) memory.set(t, fullReq.locale, i.text); }
       // trackers the model skipped or that were not sent get template sentences
-      const covered = new Set(parsed.items.map(i => i.domain));
+      const covered = new Set([...parsed.items.map(i => i.domain), ...memItems.map(i => i.domain)]);
       const missing = fullReq.trackers.filter(t => !covered.has(t.domain));
       const filler = missing.length ? templateExplain({ ...fullReq, trackers: missing }).items : [];
-      return { explanation: { summary: parsed.summary, items: [...parsed.items, ...filler], warnings: parsed.warnings },
+      const order = new Map(fullReq.trackers.map((t, i) => [t.domain, i]));
+      const items = [...parsed.items, ...memItems, ...filler].sort((a, b) => (order.get(a.domain) ?? 1e9) - (order.get(b.domain) ?? 1e9));
+      return { explanation: { summary: parsed.summary, items, warnings: parsed.warnings },
                meta: { providerMs: Date.now() - started, droppedItems: before - parsed.items.length, usage: data.usage || null,
-                       sentToModel: llm.length, templateFilled: filler.length, retries } };
+                       sentToModel: llm.length, templateFilled: filler.length, retries, remembered: memItems.length } };
     }
   };
 }

@@ -159,3 +159,38 @@ test('B14 large pages: only the 30 most significant trackers go to the model; 50
   assert.ok(sent.trackers.slice(0, 5).every(t => t.category === 'fingerprinting'));   // most significant first
   assert.equal(out.explanation.items.length, 40); assert.equal(out.meta.templateFilled, 10);
 });
+test('B15 prompt v4: role hints for tag managers, monitoring and fraud protection; whole-page categories sent', async () => {
+  const calls = [];
+  const fakeFetch = async (url, init) => { const b = JSON.parse(init.body); calls.push(b); const sent = JSON.parse(b.messages[1].content);
+    return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ summary: 's',
+      items: sent.trackers.map(t => ({ domain: t.domain, category: t.category, text: `${t.domain} text` })), warnings: [] }) } }] }) }; };
+  const p = makeLlmProvider({ apiKey: 'k', model: 'm', fetchImpl: fakeFetch, sleep: async () => {} });
+  await p.explain({ ...good, trackers: [
+    { domain: 'googletagmanager.com', company: 'Google', category: 'analytics', setsCookies: false },
+    { domain: 'nr-data.net', company: 'New Relic', category: 'analytics', setsCookies: false },
+    { domain: 'perfdrive.com', company: 'Radware Bot Manager', category: 'fingerprinting', setsCookies: false, note: 'fraud / bot detection' },
+    { domain: 'criteo.com', company: 'Criteo', category: 'advertising', setsCookies: true }] });
+  const sent = JSON.parse(calls[0].messages[1].content);
+  assert.deepEqual(sent.trackers.map(t => t.role ?? null), ['fraud and bot protection', null, 'tag manager', 'monitoring']);
+  assert.deepEqual(sent.pageCategories, { analytics: 2, fingerprinting: 1, advertising: 1 });
+  assert.match(calls[0].messages[0].content, /Only session_replay may mention recording clicks/);
+});
+test('B16 sentence memory: a later page with known trackers needs no model call; X-PT-No-Cache bypasses the memory', async () => {
+  let calls = 0;
+  const fakeFetch = async (url, init) => { calls++; const sent = JSON.parse(JSON.parse(init.body).messages[1].content);
+    return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ summary: 's',
+      items: sent.trackers.map(t => ({ domain: t.domain, category: t.category, text: `${t.domain} text` })), warnings: [] }) } }] }) }; };
+  const provider = makeLlmProvider({ apiKey: 'k', model: 'm', fetchImpl: fakeFetch, sleep: async () => {} });
+  await withServer(createApp({ provider, logger: quiet }), async (base) => {
+    await post(base, good);                                                    // page 1: model writes 2 sentences
+    const page2 = { ...good, siteContext: 'general', trackers: [...good.trackers, { domain: 'criteo.com', company: 'Criteo', category: 'advertising', setsCookies: true }] };
+    const j2 = await (await post(base, page2)).json();                         // page 2: only criteo.com is new
+    assert.equal(calls, 2); assert.equal(j2.meta.sentToModel, 1); assert.equal(j2.meta.remembered, 2);
+    assert.deepEqual(j2.explanation.items.map(i => i.domain), page2.trackers.map(t => t.domain));   // page order kept
+    const page3 = { ...good, siteContext: 'news' };                            // page 3: everything known -> no call
+    const j3 = await (await post(base, page3)).json();
+    assert.equal(calls, 2); assert.equal(j3.meta.sentToModel, 0); assert.equal(j3.explanation.items[0].text, 'doubleclick.net text');
+    await post(base, page3, { 'X-PT-No-Cache': '1' });                         // bypass: model called again
+    assert.equal(calls, 3);
+  });
+});

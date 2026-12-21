@@ -2,12 +2,15 @@
 // Builds one explanation request per real website collected in validation mode and measures
 // latency, schema validity, hallucination filtering, coverage, category consistency and readability.
 // Usage: npm run eval:llm      Output: evidence/realworld/llm-eval.json and llm-eval.csv
+// EVAL_COLD=1 (default): every request bypasses all caches (X-PT-No-Cache) = worst case, comparable with runs 1-4.
+// EVAL_COLD=0: the sentence memory of the backend is used as in normal browsing (pages visited one after another).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import http from 'node:http';
 import { fleschReadingEase } from './lib/readability.js';
 import { loadAllEnv } from '../backend/env.js';
 import { createApp } from '../backend/app.js';
 import { makeLlmProvider } from '../backend/providers.js';
+import { PROMPT_VERSION } from '../backend/prompt.js';
 
 // By default the evaluation starts its own in-process backend (same code, real HTTP) with the model from .env/settings.env,
 // so the main backend does not need to be restarted. Set EVAL_INPROCESS=0 and BACKEND=... to test a running server instead.
@@ -22,7 +25,8 @@ if (process.env.EVAL_INPROCESS !== '0') {
   process.on('exit', () => srv.close());
 }
 const IN = process.argv[2] || 'evidence/realworld/reports.jsonl';
-const DELAY_MS = Number(process.env.EVAL_DELAY_MS || 4500);   // stays below free-tier requests-per-minute limits
+const DELAY_MS = Number(process.env.EVAL_DELAY_MS || 4500);
+const COLD = process.env.EVAL_COLD !== '0';   // stays below free-tier requests-per-minute limits
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.ceil(p / 100 * s.length) - 1)]; };
 const KEYWORDS = {
@@ -62,7 +66,7 @@ for (const [i, r] of reports.entries()) {
     trackers: r.trackers.slice(0, 100).map(t => ({ domain: t.domain, company: t.company, category: t.category, setsCookies: !!t.setsCookies, ...(t.note ? { note: t.note } : {}) })), locale: 'en' };
   const t0 = performance.now();
   const res = await fetch(`${BACKEND}/api/v1/explain`, { method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-PT-Consent': 'v1', 'X-PT-No-Cache': '1' }, body: JSON.stringify(payload) });
+    headers: { 'Content-Type': 'application/json', 'X-PT-Consent': 'v1', ...(COLD ? { 'X-PT-No-Cache': '1' } : {}) }, body: JSON.stringify(payload) });
   const body = await res.json();
   const latencyMs = Math.round(performance.now() - t0);
   // cache check: identical second request without the no-cache header
@@ -77,7 +81,7 @@ for (const [i, r] of reports.entries()) {
   const text = [e.summary, ...e.items.map(x => x.text)].join(' ');
   const row = { site: r.pageHost, context: payload.siteContext, trackers: payload.trackers.length, status: res.status, source: body.source, live,
     latencyMs, providerMs: body.meta?.providerMs ?? null, cacheHit: cached.cached === true, cacheMs, tokens: body.meta?.usage?.total_tokens ?? null,
-    droppedHallucinated: body.meta?.droppedItems ?? 0, retries: body.meta?.retries ?? 0, templateFilled: body.meta?.templateFilled ?? 0, sentToModel: body.meta?.sentToModel ?? null, coverage: payload.trackers.length ? covered.size / payload.trackers.length : 1,
+    droppedHallucinated: body.meta?.droppedItems ?? 0, retries: body.meta?.retries ?? 0, templateFilled: body.meta?.templateFilled ?? 0, sentToModel: body.meta?.sentToModel ?? null, remembered: body.meta?.remembered ?? 0, coverage: payload.trackers.length ? covered.size / payload.trackers.length : 1,
     categoryConsistency: e.items.length ? consistent / e.items.length : null, needsWarning, hasWarning: (e.warnings || []).length > 0,
     flesch: fleschReadingEase(text), distinctSentenceRatio: e.items.length ? new Set(e.items.map(x => x.text.trim().toLowerCase())).size / e.items.length : null, wordsPerItem: e.items.length ? text.split(/\s+/).length / (e.items.length + 1) : null,
     summary: e.summary, warnings: e.warnings, items: e.items };
@@ -88,7 +92,8 @@ for (const [i, r] of reports.entries()) {
 const live = results.filter(r => r.live);
 const lat = live.map(r => r.latencyMs);
 const summary = {
-  date: new Date().toISOString(), provider: health.provider, sites: results.length, liveResponses: live.length,
+  date: new Date().toISOString(), provider: health.provider, promptVersion: PROMPT_VERSION, maxTrackers: Number(process.env.LLM_MAX_TRACKERS || 30),
+  mode: COLD ? 'cold (all caches bypassed)' : 'warm (sentence memory as in normal browsing)', sites: results.length, liveResponses: live.length,
   fallbacks: results.length - live.length,
   latencyMs: lat.length ? { p50: pct(lat, 50), p95: pct(lat, 95), max: Math.max(...lat), mean: Math.round(lat.reduce((a, b) => a + b, 0) / lat.length) } : null,
   cacheHitRate: results.filter(r => r.cacheHit).length / results.length,
@@ -102,7 +107,9 @@ const summary = {
   totalTokens: live.reduce((a, r) => a + (r.tokens || 0), 0),
   errors: results.filter(r => !r.live).reduce((a, r) => { const k = (r.source.match(/fallback: (.*)\)$/) || [, r.source])[1]; a[k] = (a[k] || 0) + 1; return a; }, {}),
   retries: results.reduce((a, r) => a + (r.retries || 0), 0),
-  templateFilledItems: results.reduce((a, r) => a + (r.templateFilled || 0), 0)
+  templateFilledItems: results.reduce((a, r) => a + (r.templateFilled || 0), 0),
+  rememberedItems: results.reduce((a, r) => a + (r.remembered || 0), 0),
+  modelCalls: results.filter(r => r.live && (r.sentToModel ?? 1) > 0).length
 };
 const OUTNAME = process.env.EVAL_OUT || 'llm-eval';
 writeFileSync(`evidence/realworld/${OUTNAME}.json`, JSON.stringify({ summary, results }, null, 2));

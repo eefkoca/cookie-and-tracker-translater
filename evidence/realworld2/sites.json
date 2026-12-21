@@ -1,0 +1,192 @@
+{
+  "description": "Independent validation set for Report #4 (supervisor feedback of Report #3: \"conduct additional testing on previously untested websites\"). Fixed and committed BEFORE any data collection; none of these sites is in the Report #3 set (evidence/realworld/sites.json), and the dataset v2026.12.2 was finalised before this list was created. Same strata as Report #3: 10 Turkish, 10 global, 5 health, 5 finance. Extension v0.4.0 (dataset v2026.12.2, Privacy Score v1.1).",
+  "protocol": [
+    "Open the home page in a fresh tab of the student's Google Chrome (extension v0.4.0, validation mode on)",
+    "Wait 12 s without interaction (no cookie-banner interaction: pre-consent state)",
+    "Read the page's Resource Timing host list (independent channel)",
+    "Collect the extension report (validation mode)",
+    "Repeat all sites for visit B"
+  ],
+  "sites": [
+    {
+      "id": "N01",
+      "url": "https://www.sabah.com.tr/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N02",
+      "url": "https://www.cumhuriyet.com.tr/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N03",
+      "url": "https://www.mynet.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N04",
+      "url": "https://www.ensonhaber.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N05",
+      "url": "https://www.donanimhaber.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N06",
+      "url": "https://www.sahibinden.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N07",
+      "url": "https://www.akakce.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N08",
+      "url": "https://www.teknosa.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N09",
+      "url": "https://www.boyner.com.tr/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N10",
+      "url": "https://eksisozluk.com/",
+      "group": "TR news/e-commerce",
+      "expectedContext": "general"
+    },
+    {
+      "id": "N11",
+      "url": "https://www.reuters.com/",
+      "group": "Global",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N12",
+      "url": "https://www.washingtonpost.com/",
+      "group": "Global",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N13",
+      "url": "https://www.foxnews.com/",
+      "group": "Global",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N14",
+      "url": "https://www.forbes.com/",
+      "group": "Global",
+      "expectedContext": "news"
+    },
+    {
+      "id": "N15",
+      "url": "https://www.walmart.com/",
+      "group": "Global",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N16",
+      "url": "https://www.etsy.com/",
+      "group": "Global",
+      "expectedContext": "shopping"
+    },
+    {
+      "id": "N17",
+      "url": "https://www.reddit.com/",
+      "group": "Global",
+      "expectedContext": "general"
+    },
+    {
+      "id": "N18",
+      "url": "https://www.espn.com/",
+      "group": "Global",
+      "expectedContext": "general"
+    },
+    {
+      "id": "N19",
+      "url": "https://www.accuweather.com/",
+      "group": "Global",
+      "expectedContext": "general"
+    },
+    {
+      "id": "N20",
+      "url": "https://www.tripadvisor.com/",
+      "group": "Global",
+      "expectedContext": "general"
+    },
+    {
+      "id": "N21",
+      "url": "https://www.medicinenet.com/",
+      "group": "Health",
+      "expectedContext": "health"
+    },
+    {
+      "id": "N22",
+      "url": "https://www.verywellhealth.com/",
+      "group": "Health",
+      "expectedContext": "health"
+    },
+    {
+      "id": "N23",
+      "url": "https://my.clevelandclinic.org/",
+      "group": "Health",
+      "expectedContext": "health"
+    },
+    {
+      "id": "N24",
+      "url": "https://www.drugs.com/",
+      "group": "Health",
+      "expectedContext": "health"
+    },
+    {
+      "id": "N25",
+      "url": "https://www.memorial.com.tr/",
+      "group": "Health",
+      "expectedContext": "health"
+    },
+    {
+      "id": "N26",
+      "url": "https://www.ziraatbank.com.tr/",
+      "group": "Finance",
+      "expectedContext": "finance"
+    },
+    {
+      "id": "N27",
+      "url": "https://www.yapikredi.com.tr/",
+      "group": "Finance",
+      "expectedContext": "finance"
+    },
+    {
+      "id": "N28",
+      "url": "https://www.bankrate.com/",
+      "group": "Finance",
+      "expectedContext": "finance"
+    },
+    {
+      "id": "N29",
+      "url": "https://www.marketwatch.com/",
+      "group": "Finance",
+      "expectedContext": "finance"
+    },
+    {
+      "id": "N30",
+      "url": "https://www.fool.com/",
+      "group": "Finance",
+      "expectedContext": "finance"
+    }
+  ]
+}

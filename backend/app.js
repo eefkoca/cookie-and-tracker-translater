@@ -87,7 +87,7 @@ export function createApp({ provider = templateProvider, fallback = templateProv
     if (hit) return json(res, 200, { source: hit.source, cached: true, explanation: hit.explanation, serverMs: ms(started) });
 
     let source = useProvider.name, out;
-    try { out = await useProvider.explain(body); }
+    try { out = await useProvider.explain(body, { noCache }); }
     catch (err) {
       stats.fallbacks++;
       logger.warn?.(`[backend] provider ${useProvider.name} failed: ${err.message}; using ${fallback.name}`);
