@@ -1,6 +1,6 @@
 // Synthetic fixture websites. Each page embeds third-party resources whose hostnames are resolved
 // to 127.0.0.1 by Chrome's --host-resolver-rules, so the test is offline and fully reproducible.
-// "expected" values are computed by hand from Privacy Score v1 (see Report #2 §06).
+// "expected" values are computed by hand from Privacy Score v1.1 (see Report #4 §06).
 export const COOKIE_DOMAINS = ['doubleclick.net', 'criteo.com', 'hotjar.com', 'fpjs.io'];
 
 const res = (host, path = '/t.js') => `https://${host}${path}`;
@@ -14,8 +14,8 @@ export const SITES = {
   'news-daily.test': {
     title: 'Daily News (analytics only)', context: 'news',
     resources: [res('www.google-analytics.com', '/analytics.js'), res('www.googletagmanager.com', '/gtm.js'), res('fonts.somecdn.test', '/font.css')],
-    // 100 - 5 - 5 - 1(unknown) = 89 -> B
-    expected: { trackers: 2, unknown: 1, score: 89, grade: 'B' }
+    // analytics: 5·(1−0.5²)/0.5 = 7.5 ; unknown 1 -> 100 − 8.5 = 91.5 -> 92 A   (v1.0: 89 B)
+    expected: { trackers: 2, unknown: 1, score: 92, grade: 'A' }
   },
   'saglik-forum.test': {
     title: 'Health Forum (ads on a sensitive site)', context: 'health',
@@ -23,8 +23,9 @@ export const SITES = {
       res('connect.facebook.net', '/fbevents.js'), res('static.criteo.com', '/ld.js'), res('dis.criteo.com', '/sync.gif'),
       res('static.hotjar.com', '/hotjar.js'), res('ib.adnxs.com', '/getuid'),
       res('a-very-long-subdomain-name-used-for-popup-layout-testing.insights.hotjar.com', '/c.gif')],
-    // categories 5+12+12+12+12+15 = 68 ; cookies 3x3 = 9 (doubleclick, criteo, hotjar) ; anomaly 5x10 = 50 -> 100-127 -> 0 F
-    expected: { trackers: 6, unknown: 0, score: 0, grade: 'F', anomalies: 5 }
+    // analytics 5 ; advertising ×4: 12·(1−0.5⁴)/0.5 = 22.5 ; session recording 15 ; cookies 3×3 = 9 (doubleclick, criteo, hotjar) ;
+    // anomaly: 2 data-sharing categories (advertising, session recording) × 10 = 20 -> 100 − 71.5 = 28.5 -> 29 F   (v1.0: 0 F)
+    expected: { trackers: 6, unknown: 0, score: 29, grade: 'F', anomalies: 5 }
   },
   'fingerprint-shop.test': {
     title: 'Shop with fingerprinting', context: 'shopping',

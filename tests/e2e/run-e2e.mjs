@@ -125,12 +125,12 @@ await health.page.screenshot({ path: path.join(OUT, 'fig-page-health.png') });
 // ---------- E08: user overrides site context -> score recalculated ----------
 {
   const r = await popup.evaluate((id) => chrome.runtime.sendMessage({ type: 'setContext', tabId: id, context: 'health' }), siteResults['news-daily.test'].tabId);
-  // analytics only -> no anomaly, score unchanged at 89
+  // analytics only -> no anomaly, score unchanged at 92
   const r2 = await popup.evaluate((id) => chrome.runtime.sendMessage({ type: 'setContext', tabId: id, context: 'health' }), siteResults['fingerprint-shop.test'].tabId);
   // fingerprinting on a health site -> +10 anomaly -> 64-10 = 54 (D)
   record('E08', 'Manual site-type override recalculates the contextual anomaly penalty',
-    'news(analytics only)->health: 89 B unchanged; shop(fingerprinting)->health: 54 D', `news: ${r.score.score} ${r.score.grade}; shop: ${r2.score.score} ${r2.score.grade}`,
-    r.score.score === 89 && r2.score.score === 54 && r2.score.grade === 'D');
+    'news(analytics only)->health: 92 A unchanged; shop(fingerprinting)->health: 54 D', `news: ${r.score.score} ${r.score.grade}; shop: ${r2.score.score} ${r2.score.grade}`,
+    r.score.score === 92 && r2.score.score === 54 && r2.score.grade === 'D');
 }
 
 // ---------- E15: explicit consent gate — nothing is sent before the user agrees ----------
@@ -196,7 +196,7 @@ backend = startBackend(); await sleep(400);
   siteResults.shieldHits = { advertising: hitsAfter, nonAdvertising: hitsNonAdv };
   siteResults.shield = { adv: adv.map(t => ({ d: t.domain, req: t.requests, blocked: t.blocked })), score: r.score, unshielded: r.unshieldedScore };
   record('E12', 'Tracker Shield: enabling "Advertising" blocks ad requests (declarativeNetRequest) and improves the score',
-    'all advertising requests blocked (ERR_BLOCKED_BY_CLIENT), 0 reached server; score 0 F -> 67 C',
+    'all advertising requests blocked (ERR_BLOCKED_BY_CLIENT), 0 reached server; score F (unshielded) -> 67 C',
     `${adv.length} advertising trackers (${hitsNonAdv} non-ad requests still allowed), blocked ${adv.reduce((a, t) => a + t.blocked, 0)}/${adv.reduce((a, t) => a + t.requests, 0)} requests, ${hitsAfter} reached fixture server; score ${r.unshieldedScore.score} ${r.unshieldedScore.grade} -> ${r.score.score} ${r.score.grade}`,
     adv.every(t => t.blocked >= t.requests) && hitsAfter === 0 && r.score.score === 67);
   await popup.uncheck('input[data-cat="advertising"]'); await sleep(300);

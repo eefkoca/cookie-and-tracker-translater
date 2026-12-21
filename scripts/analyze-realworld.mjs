@@ -10,10 +10,12 @@
 //   --replay  re-detect trackers from the hosts each visit contacted with the CURRENT dataset and score formula
 //             (used to compare dataset/score versions on the same recorded visits; cookie flags are kept from the
 //             original report, newly matched trackers are assumed not to set cookies)
+//   --score=1.0  use the frozen Privacy Score v1.0 instead of the current formula (with --replay)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { setPublicSuffixRules, registrableDomain } from '../extension/lib/domain.js';
-import { computeScore, grade } from '../extension/lib/score.js';
+import { computeScore as computeScoreCurrent } from '../extension/lib/score.js';
+import { computeScore as computeScoreV10 } from './lib/score-v1.0.js';
 import { CONTEXTS } from '../extension/lib/context.js';
 import { TrackerDb } from '../extension/lib/trackerDb.js';
 
@@ -21,6 +23,8 @@ const ARGS = process.argv.slice(2);
 const DIR = ARGS.find(a => !a.startsWith('--')) || 'evidence/realworld';
 const REPLAY = ARGS.includes('--replay');
 const OUT = (ARGS.find(a => a.startsWith('--out=')) || '--out=realworld').slice(6);
+// --score=1.0 replays with the frozen v1.0 formula (default: current formula)
+const computeScore = ARGS.includes('--score=1.0') ? computeScoreV10 : computeScoreCurrent;
 const read = (f) => readFileSync(path.join(DIR, f), 'utf8');
 setPublicSuffixRules(JSON.parse(readFileSync(new URL('../extension/data/psl.json', import.meta.url))).rules);
 const dataset = JSON.parse(readFileSync(new URL('../extension/data/trackers.json', import.meta.url)));
